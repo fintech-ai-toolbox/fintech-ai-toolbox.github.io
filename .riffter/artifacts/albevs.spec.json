@@ -1,6 +1,6 @@
 {
   "plugin" : "albevs",
-  "gitHead" : "UNBORN",
-  "changedFiles" : [ ".agents/", ".github/", ".gitignore", ".riffter/", ".riffty/", "AGENTS.md", "LICENSE", "README.md", "components.json", "content/", "eslint.config.mjs", "gitpress.config.ts", "next.config.ts", "package-lock.json", "package.json", "public/", "scripts/", "src/", "tests/", "tsconfig.json", "vitest.config.ts" ],
+  "gitHead" : "ab5ce19",
+  "changedFiles" : [ "rc/app/(public)/blog/[slug]/page.tsx", "src/app/studio/generate/page.tsx", "src/app/studio/page.tsx", "src/components/studio/studio-shell.tsx" ],
   "summary" : "No upstream journey doc required; synthesized git-scoped intent envelope."
 }

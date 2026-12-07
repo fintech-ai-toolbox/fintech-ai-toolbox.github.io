@@ -80,7 +80,14 @@ export default async function BlogArticlePage({
         )}
       </header>
 
-      <MarkdownPreview content={post.body} />
+      <MarkdownPreview
+        content={post.body.replace(/^#\s+.+\n+/, (match) =>
+          match.replace(/^#\s+/, "").trim().toLowerCase() ===
+          post.frontmatter.title.trim().toLowerCase()
+            ? ""
+            : match
+        )}
+      />
     </article>
   );
 }

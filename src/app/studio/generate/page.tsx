@@ -230,7 +230,8 @@ export default function AIGeneratorPage() {
           <CardHeader>
             <CardTitle className="text-base">Source Material</CardTitle>
             <CardDescription className="text-xs">
-              Import a GitHub repository/commit, drop a `.md` file, or paste raw notes.
+              Import a GitHub repository/commit, drop a{" "}
+              <code className="font-mono">.md</code> file, or paste raw notes.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

@@ -283,13 +283,19 @@ export default function ContentPipelinePage() {
         >
           <TabsList className="flex-wrap h-auto">
             <TabsTrigger value="all">All ({counts.all})</TabsTrigger>
-            {CONTENT_FORMATS.map((fmt) => (
-              <TabsTrigger key={fmt} value={fmt}>
-                {fmt === "x-twitter"
-                  ? `X (${counts[fmt]})`
-                  : `${fmt.charAt(0).toUpperCase() + fmt.slice(1)} (${counts[fmt]})`}
-              </TabsTrigger>
-            ))}
+            {CONTENT_FORMATS.map((fmt) => {
+              const labels: Record<ContentFormat, string> = {
+                blog: "Blog",
+                linkedin: "LinkedIn",
+                "x-twitter": "X",
+                newsletter: "Newsletter",
+              };
+              return (
+                <TabsTrigger key={fmt} value={fmt}>
+                  {labels[fmt]} ({counts[fmt]})
+                </TabsTrigger>
+              );
+            })}
           </TabsList>
         </Tabs>
 
@@ -310,8 +316,10 @@ export default function ContentPipelinePage() {
               if (val) setStatusFilter(val as StatusFilter);
             }}
           >
-            <SelectTrigger className="w-32 h-8 text-xs">
-              <SelectValue placeholder="Status" />
+            <SelectTrigger className="w-36 h-8 text-xs capitalize">
+              <SelectValue>
+                {statusFilter === "all" ? "All Statuses" : statusFilter}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Statuses</SelectItem>

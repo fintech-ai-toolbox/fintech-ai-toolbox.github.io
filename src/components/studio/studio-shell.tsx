@@ -127,7 +127,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
 
             <Badge
               variant="outline"
-              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground max-w-[280px] truncate"
+              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground max-w-[380px] truncate"
             >
               <span
                 className={`size-1.5 rounded-full ${
