@@ -1,6 +1,6 @@
 {
   "plugin" : "albevs",
-  "gitHead" : "1a58f2a",
-  "changedFiles" : [ "EADME.md", "content/experiments/financial-data-integration-lab.md", "gitpress.config.ts", "package.json" ],
-  "summary" : "No upstream journey doc required; synthesized git-scoped intent envelope."
+  "gitHead" : "8f00631",
+  "changedFiles" : [ "riffter/logs/timeline.jsonl", ".riffter/state.json", "package.json", ".agents/skills/vultr-creator-docs/", "docs/eventstorming.md", "docs/eventstorming.yml", "docs/requirements.md", "tests/vultr-linter.test.ts" ],
+  "summary" : "Verified existing docs/eventstorming.yml domain contract."
 }

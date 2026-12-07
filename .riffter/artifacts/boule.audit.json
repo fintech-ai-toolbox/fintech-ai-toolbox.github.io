@@ -2,13 +2,14 @@
   "plugin" : "boule",
   "affirmationScore" : 1.0,
   "verifiedArtifacts" : {
-    "codecheck.python" : ".riffter/artifacts/riffty.check.json",
     "spec.eventstorming" : ".riffter/artifacts/albevs.spec.json",
+    "spec.dag.v2" : "docs/eventstorming.yml",
     "gitpress.quality" : ".riffter/artifacts/gitpress.quality.json",
-    "codecheck.ts" : ".riffter/artifacts/riffty_ts.check.json",
+    "demo.e2e" : ".riffter/artifacts/orbiet.demo.json",
     "audit.affirmations" : ".riffter/artifacts/boule.audit.json",
-    "demo.e2e" : ".riffter/artifacts/orbiet.demo.json"
+    "codecheck.ts" : ".riffter/artifacts/riffty_ts.check.json",
+    "codecheck.python" : ".riffter/artifacts/riffty.check.json"
   },
   "status" : "PASS",
-  "summary" : "Boule governor audit passed (score=1,00, artifacts=6)."
+  "summary" : "Boule governor audit passed (score=1,00, artifacts=7)."
 }

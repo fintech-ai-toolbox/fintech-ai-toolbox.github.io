@@ -1,21 +1,22 @@
 {
-  "runId" : "run_db5be01d842b",
+  "runId" : "run_d82c3ddc560f",
   "repo" : {
     "repoRoot" : "/Users/jonatassouza/bin/dev/fintech-ai-toolbox",
-    "gitHead" : "1a58f2a",
-    "treeHash" : "sha256:4b2815241f8b256d",
-    "changedFiles" : [ "riffter/artifacts/albevs.spec.json", ".riffter/logs/timeline.jsonl", "README.md", "content/experiments/financial-data-integration-lab.md", "gitpress.config.ts", "package.json" ],
-    "testAssertionCount" : 97,
+    "gitHead" : "8f00631",
+    "treeHash" : "sha256:c9cb113384a3fac5",
+    "changedFiles" : [ "riffter/artifacts/albevs.spec.json", ".riffter/artifacts/boule.audit.json", ".riffter/logs/timeline.jsonl", ".riffter/state.json", "package.json", ".agents/skills/vultr-creator-docs/", "docs/eventstorming.md", "docs/eventstorming.yml", "docs/requirements.md", "tests/vultr-linter.test.ts" ],
+    "testAssertionCount" : 109,
     "skippedTestCount" : 0
   },
   "activePluginIds" : [ "albevs", "orbiet", "boule", "gitpress-quality-gate", "riffty-ts" ],
   "artifactBus" : {
-    "codecheck.python" : ".riffter/artifacts/riffty.check.json",
     "spec.eventstorming" : ".riffter/artifacts/albevs.spec.json",
+    "spec.dag.v2" : "docs/eventstorming.yml",
     "gitpress.quality" : ".riffter/artifacts/gitpress.quality.json",
-    "codecheck.ts" : ".riffter/artifacts/riffty_ts.check.json",
+    "demo.e2e" : ".riffter/artifacts/orbiet.demo.json",
     "audit.affirmations" : ".riffter/artifacts/boule.audit.json",
-    "demo.e2e" : ".riffter/artifacts/orbiet.demo.json"
+    "codecheck.ts" : ".riffter/artifacts/riffty_ts.check.json",
+    "codecheck.python" : ".riffter/artifacts/riffty.check.json"
   },
   "history" : [ {
     "iteration" : 1,
@@ -26,7 +27,7 @@
       "zero" : true
     },
     "errorSignatureHash" : "sha256:ac72368a586a18c1",
-    "checkpointRef" : "run_db5be01d842b_start"
+    "checkpointRef" : "run_d82c3ddc560f_start"
   } ],
   "lastStatus" : "PASS"
 }

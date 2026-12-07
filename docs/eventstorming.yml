@@ -1,0 +1,226 @@
+version: '2.0'
+facilitator: Alberto Brandolini
+source_file: /Users/jonatassouza/bin/dev/fintech-ai-toolbox/docs/requirements.md
+source_hash: sha256:7fdc6b1f0ecbb5b65b7e745a9cea2d4c2b149c7702df5e822b2bc9e5d31c3743
+generated_at: '2026-12-07T17:44:13.296396Z'
+spans:
+- id: SPAN-001
+  lines:
+  - 1
+  - 1
+  text: Fintech AI Toolbox — System Requirements
+  sha256: sha256:27007c6798b836ba1427296d8fb003792a3dc9a2e1344455e06309cd5161c7e3
+- id: SPAN-002
+  lines:
+  - 3
+  - 3
+  text: 'REQ-001: Store and manage Markdown + YAML frontmatter posts across content/{blog,linkedin,x-twitter,newsletter}/
+    with dual-mode Local FS and GitHub Contents API persistence.'
+  sha256: sha256:e76a2375a03ecd9fb68b1457ba2c76c3b14bc8f65618c79a3269e33f18ae8eb9
+- id: SPAN-003
+  lines:
+  - 4
+  - 4
+  text: 'REQ-002: Track engineering lab experiments in content/experiments/*.md with
+    market pain points, reproducible GitHub evidence, multiple monetization routes,
+    and contract exclusivity rules.'
+  sha256: sha256:1c92507130f7ce45d343e6cc4b204daa9855d5e249900485f098c8b98337eb2d
+- id: SPAN-004
+  lines:
+  - 5
+  - 5
+  text: 'REQ-003: Encrypt browser-stored integration credentials using Web Crypto
+    AES-GCM and sync social tokens to GitHub Actions Secrets via libsodium sealed
+    boxes.'
+  sha256: sha256:f966f11f129cbfc544154faa0d8ed6075aa6956e36539fbb6bbbb9c5fe11f362
+- id: SPAN-005
+  lines:
+  - 6
+  - 6
+  text: 'REQ-004: Deterministically lint Vultr Doc Assignments against the official
+    Vultr Creator''s Handbook (word-count tiers, second-person active voice, zero
+    exclamation marks, Title Case headings, Markdown rules, and Article vs Guide neutrality).'
+  sha256: sha256:e7b6c25ab6188825fd7b7747741e164e705733cb6933a1776b5fa4d66ae1246d
+bounded_contexts:
+- id: BC-01
+  name: FintechAiToolboxSystemRequirements
+  description: Bounded context for FintechAiToolboxSystemRequirements
+stickies:
+- id: EVT-001
+  type: DOMAIN_EVENT
+  color: orange
+  author: Senior Developer
+  label: REQ-001_Verified
+  description: Store and manage Markdown + YAML frontmatter posts across content/{blog,linkedin,x-twitter,newsletter}/
+    with dual-mode Local FS and GitHub Contents API persistence.
+  timeline_order: 1
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+- id: CMD-001
+  type: COMMAND
+  color: blue
+  author: Product Owner
+  label: Enforce_REQ_001
+  description: 'REQ-001: Store and manage Markdown + YAML frontmatter posts across
+    content/{blog,linkedin,x-twitter,newsletter}/ with dual-mode Local FS and GitHub
+    Contents API persistence.'
+  timeline_order: 1
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+- id: EVT-002
+  type: DOMAIN_EVENT
+  color: orange
+  author: Senior Developer
+  label: REQ-002_Verified
+  description: Track engineering lab experiments in content/experiments/*.md with
+    market pain points, reproducible GitHub evidence, multiple monetization routes,
+    and contract exclusivity rules.
+  timeline_order: 2
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+- id: CMD-002
+  type: COMMAND
+  color: blue
+  author: Product Owner
+  label: Enforce_REQ_002
+  description: 'REQ-002: Track engineering lab experiments in content/experiments/*.md
+    with market pain points, reproducible GitHub evidence, multiple monetization routes,
+    and contract exclusivity rules.'
+  timeline_order: 2
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+- id: EVT-003
+  type: DOMAIN_EVENT
+  color: orange
+  author: Senior Developer
+  label: REQ-003_Verified
+  description: Encrypt browser-stored integration credentials using Web Crypto AES-GCM
+    and sync social tokens to GitHub Actions Secrets via libsodium sealed boxes.
+  timeline_order: 3
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+- id: CMD-003
+  type: COMMAND
+  color: blue
+  author: Product Owner
+  label: Enforce_REQ_003
+  description: 'REQ-003: Encrypt browser-stored integration credentials using Web
+    Crypto AES-GCM and sync social tokens to GitHub Actions Secrets via libsodium
+    sealed boxes.'
+  timeline_order: 3
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+- id: EVT-004
+  type: DOMAIN_EVENT
+  color: orange
+  author: Senior Developer
+  label: REQ-004_Verified
+  description: Deterministically lint Vultr Doc Assignments against the official Vultr
+    Creator's Handbook (word-count tiers, second-person active voice, zero exclamation
+    marks, Title Case headings, Markdown rules, and Article vs Guide neutrality).
+  timeline_order: 4
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+- id: CMD-004
+  type: COMMAND
+  color: blue
+  author: Product Owner
+  label: Enforce_REQ_004
+  description: 'REQ-004: Deterministically lint Vultr Doc Assignments against the
+    official Vultr Creator''s Handbook (word-count tiers, second-person active voice,
+    zero exclamation marks, Title Case headings, Markdown rules, and Article vs Guide
+    neutrality).'
+  timeline_order: 4
+  bounded_context: FintechAiToolboxSystemRequirements
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+rules:
+- id: R-001
+  statement: 'Enforce_REQ_001: REQ-001: Store and manage Markdown + YAML frontmatter
+    posts across content/{blog,linkedin,x-twitter,newsletter}/ with dual-mode Local
+    FS and GitHub Contents API persistence.'
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+  stickies:
+  - CMD-001
+- id: R-002
+  statement: 'Enforce_REQ_002: REQ-002: Track engineering lab experiments in content/experiments/*.md
+    with market pain points, reproducible GitHub evidence, multiple monetization routes,
+    and contract exclusivity rules.'
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+  stickies:
+  - CMD-002
+- id: R-003
+  statement: 'Enforce_REQ_003: REQ-003: Encrypt browser-stored integration credentials
+    using Web Crypto AES-GCM and sync social tokens to GitHub Actions Secrets via
+    libsodium sealed boxes.'
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+  stickies:
+  - CMD-003
+- id: R-004
+  statement: 'Enforce_REQ_004: REQ-004: Deterministically lint Vultr Doc Assignments
+    against the official Vultr Creator''s Handbook (word-count tiers, second-person
+    active voice, zero exclamation marks, Title Case headings, Markdown rules, and
+    Article vs Guide neutrality).'
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
+  stickies:
+  - CMD-004
+use_cases:
+- id: UC-001
+  name: requirements
+  rules:
+  - R-001
+  - R-002
+  - R-003
+  - R-004
+  source_spans:
+  - SPAN-002
+  - SPAN-003
+  - SPAN-004
+  - SPAN-005
