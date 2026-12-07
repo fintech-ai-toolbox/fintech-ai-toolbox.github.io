@@ -1,6 +1,6 @@
 {
   "plugin" : "albevs",
-  "gitHead" : "d2b803b",
-  "changedFiles" : [ "ICENSE", "README.md", "content/blog/git-as-content-database.md", "content/blog/rust-lexer.md", "content/linkedin/rust-lexer.md", "content/newsletter/issue-12-deterministic-dev-tools.md", "content/x-twitter/rust-lexer.md", "gitpress.config.ts", "package.json", "src/app/(public)/page.tsx", "src/app/api/content/route.ts", "src/app/api/generate/route.ts", "src/app/studio/generate/page.tsx", "src/app/studio/integrations/page.tsx", "src/app/studio/page.tsx", "src/components/studio/review-sheet.tsx", "src/components/studio/studio-context.tsx", "src/components/studio/studio-shell.tsx", "src/lib/ai-generator.ts", "src/lib/content-model.ts", "src/lib/github.ts", "src/lib/local-fs.ts", "src/lib/vault-crypto.ts", "content/blog/welcome-to-gitpress-studio.md", "content/experiments/", "content/linkedin/sample-financial-data-lab.md", "content/newsletter/sample-issue-01.md", "content/x-twitter/sample-financial-data-lab.md", "docs/", "src/app/api/experiments/", "src/app/studio/experiments/", "src/lib/experiments-model.ts", "tests/experiments.test.ts" ],
+  "gitHead" : "1a58f2a",
+  "changedFiles" : [ "EADME.md", "content/experiments/financial-data-integration-lab.md", "gitpress.config.ts", "package.json" ],
   "summary" : "No upstream journey doc required; synthesized git-scoped intent envelope."
 }

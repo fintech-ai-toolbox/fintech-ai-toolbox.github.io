@@ -1,5 +1,5 @@
 ---
-title: "Financial Data Integration Lab (Sample)"
+title: "Financial Data Integration Lab"
 slug: "financial-data-integration-lab"
 publication: "developer-tools-integration"
 stage: "building"
@@ -8,7 +8,7 @@ learning_goals:
   - "Incremental synchronization patterns and cursor management"
   - "Schema evolution and automated data validation checks"
   - "Reproducible local pipeline setup with Docker Compose"
-repo_url: "https://github.com/your-github-username/financial-data-integration-lab"
+repo_url: "https://github.com/jonatasemidio/financial-data-integration-lab"
 evidence:
   reproducible_docker: true
   automated_tests: true

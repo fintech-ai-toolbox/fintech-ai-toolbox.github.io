@@ -66,23 +66,20 @@ export interface GitPressConfig {
   }>;
 }
 
-/**
- * Upstream Open-Source Default Configuration (Apache 2.0).
- * Fork this repository under your own project name (e.g. `my-engineering-lab`)
- * and customize `site`, `publications`, `projects`, and `content/` with your own work.
- */
 export const gitpressConfig: GitPressConfig = {
   site: {
-    name: "GitPress Studio",
-    tagline: "Learn. Build. Document. Publish. Earn. — Git-native Learning & Content Platform.",
-    author: "Your Name",
-    authorRole: "Software Engineer & Technical Writer",
-    bio: "Open-source GitPress Studio starter. Fork this repository under your own project name, edit gitpress.config.ts, replace the sample content/, and connect your tokens in /studio/integrations.",
-    githubUsername: "your-github-username",
-    defaultRepo: "your-github-username/your-content-repo",
+    name: "Fintech AI Toolbox",
+    tagline: "Learn. Build. Document. Publish. Earn. — Practical Financial Engineering, AI Agents, Java Production Systems & Reproducible Labs.",
+    author: "Jonatas Emidio",
+    authorRole: "Staff Software Engineer — Fintech, Java & AI Engineering",
+    bio: "Hands-on engineering lab exploring Financial Engineering, AI Agents, Java production systems, and data integration pipelines — turning real market pains into reproducible open-source proof and technical publications.",
+    githubUsername: "jonatasemidio",
+    defaultRepo: "jonatasemidio/fintech-ai-toolbox",
     defaultBranch: "main",
     socialLinks: {
-      github: "https://github.com/jonatasemidio/gitpress-studio",
+      github: "https://github.com/jonatasemidio",
+      linkedin: "https://linkedin.com/in/jonatasemidio",
+      twitter: "https://x.com/jonatasemidio",
     },
   },
   contentRoot: "content",
@@ -99,7 +96,7 @@ export const gitpressConfig: GitPressConfig = {
       id: "ai-engineering",
       name: "AI Engineering",
       focus: "LLMs, agents, RAG, HITL",
-      description: "Production agent architectures, evaluation loops, and domain-grounded AI systems.",
+      description: "Production financial AI agents, evaluation loops, and domain-grounded workflows.",
       accent: "violet",
     },
     "java-production-engineering": {
@@ -112,15 +109,15 @@ export const gitpressConfig: GitPressConfig = {
     "engineering-optimization": {
       id: "engineering-optimization",
       name: "Engineering & Optimization",
-      focus: "Benchmarks, quality, deterministic remediation",
-      description: "Static analysis, performance profiling, reproducible benchmarks, and code quality.",
+      focus: "Riffty, benchmarks, quality, deterministic remediation",
+      description: "Static analysis, performance profiling, reproducible benchmarks, and deterministic code quality.",
       accent: "blue",
     },
     "developer-tools-integration": {
       id: "developer-tools-integration",
       name: "Developer Tools & Integration",
-      focus: "Data pipelines, connectors, databases, APIs",
-      description: "Hands-on integration labs with modern developer infrastructure and open-source tools.",
+      focus: "Airbyte, YugabyteDB, connectors, APIs",
+      description: "Hands-on integration labs with modern data pipelines, distributed databases, and developer infrastructure.",
       accent: "sky",
     },
   },
@@ -156,24 +153,24 @@ export const gitpressConfig: GitPressConfig = {
   activeChannels: ["linkedin", "x-twitter", "bluesky", "mastodon", "buttondown"],
   defaultAIProvider: "gemini",
   promptTones: {
-    blog: "Authoritative, practical, architecture-first with reproducible code examples and trade-off analysis.",
-    linkedin: "Strong opening hook, scannable short paragraphs, 3-5 bulleted engineering lessons, conversational closing question.",
+    blog: "Authoritative, practical, architecture-first with reproducible code examples, financial-grade rigor, and trade-off analysis.",
+    linkedin: "Strong opening hook grounded in a real engineering pain point, scannable short paragraphs, 3-5 bulleted lessons, conversational closing question.",
     "x-twitter": "High-signal technical thread. First tweet hooks with the problem/metric, middle tweets unpack architecture, last tweet links to the repo. Separate tweets with --- on its own line.",
     newsletter: "Direct-to-inbox engineering essay with a clear subject-ready intro, structured sections, and one concrete takeaway.",
   },
   projects: [
     {
-      name: "Sample: Financial Data Integration Lab",
-      description: "Starter lab example demonstrating how to tie a market problem, reproducible repo, and monetization opportunities together.",
-      repoUrl: "https://github.com/jonatasemidio/gitpress-studio",
-      tags: ["Data Integration", "Docker", "Fintech"],
+      name: "Financial Data Integration Lab",
+      description: "Reproducible data integration lab synchronizing synthetic financial feeds with schema evolution checks and reconciliation monitoring.",
+      repoUrl: "https://github.com/jonatasemidio/fintech-ai-toolbox",
+      tags: ["Fintech", "Airbyte", "Data Quality", "Docker"],
       status: "Experiment",
     },
     {
-      name: "GitPress Studio (Upstream)",
-      description: "Apache 2.0 open-source Git-native Learning & Content Business Platform with encrypted GitHub Actions Secret sync.",
+      name: "GitPress Studio",
+      description: "Open-source (Apache 2.0) Git-native Learning & Content Business Platform powering Fintech AI Toolbox.",
       repoUrl: "https://github.com/jonatasemidio/gitpress-studio",
-      tags: ["Next.js", "shadcn/ui", "Apache-2.0"],
+      tags: ["Next.js", "shadcn/ui", "GitHub API", "Apache-2.0"],
       status: "Open Source",
     },
   ],
