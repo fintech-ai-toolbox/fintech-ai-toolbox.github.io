@@ -34,7 +34,7 @@ monetization:
 
 ## Experiment Scope (Starter Example)
 
-This is a starter experiment included in upstream **GitPress Studio** to demonstrate the **Learn -> Build -> Document -> Publish -> Earn** workflow.
+This is a starter experiment included in upstream **GitPress Studio** to demonstrate the **Learn -> Build -> Document -> Publish** workflow.
 
 1. **Market Pain:** Financial teams ingest ledger exports, payment gateways, and ERP tables with mismatched schemas and silent drift.
 2. **Reproducible Lab:** Connect two synthetic financial feeds, normalize records, flag reconciliation anomalies, and expose a lightweight health view.

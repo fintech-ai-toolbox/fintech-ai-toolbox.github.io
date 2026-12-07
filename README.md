@@ -4,9 +4,9 @@
   <img src="./public/org-logo.png" alt="Fintech AI Toolbox Logo" width="84" />
 </p>
 
-> **Learn. Build. Document. Publish. Earn.**  
+> **Learn. Build. Document. Publish.**  
 > Live GitHub Pages site: **[https://fintech-ai-toolbox.github.io/](https://fintech-ai-toolbox.github.io/)**  
-> Engineering Lab, Thematic Publications & Content Business Workspace under [`fintech-ai-toolbox`](https://github.com/fintech-ai-toolbox) — by **Jonatas Emidio**, powered by [**GitPress Studio**](https://github.com/jonatasemidio/gitpress-studio) (Apache 2.0).
+> Engineering Lab, Thematic Publications & Open-Source Content Workspace under [`fintech-ai-toolbox`](https://github.com/fintech-ai-toolbox) — by **Jonatas Emidio**, powered by [**GitPress Studio**](https://github.com/jonatasemidio/gitpress-studio) (Apache 2.0).
 
 ---
 

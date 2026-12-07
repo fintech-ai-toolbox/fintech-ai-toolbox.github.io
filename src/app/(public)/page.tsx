@@ -35,7 +35,7 @@ export default async function PublicPortfolioPage() {
       <section className="space-y-5">
         <Badge variant="secondary" className="font-mono text-xs gap-1.5">
           <Terminal className="size-3" />
-          Learn. Build. Document. Publish. Earn. · Apache 2.0
+          Learn. Build. Document. Publish. · Apache 2.0
         </Badge>
         <div className="space-y-3">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">

@@ -1,5 +1,5 @@
 ---
-title: "Welcome to GitPress Studio: Learn, Build, Document, Publish, Earn"
+title: "Welcome to GitPress Studio: Learn, Build, Document, Publish"
 slug: "welcome-to-gitpress-studio"
 format: "blog"
 publication: "financial-engineering"
@@ -15,7 +15,7 @@ tags:
 summary: "Sample starter post demonstrating Markdown + YAML frontmatter publishing, thematic publications, and experiment tracking. Replace with your own articles in your fork."
 ---
 
-# Welcome to GitPress Studio: Learn, Build, Document, Publish, Earn
+# Welcome to GitPress Studio: Learn, Build, Document, Publish
 
 This starter article exists so you can test **GitPress Studio** out of the box before forking it into your own personal blog and learning repository.
 

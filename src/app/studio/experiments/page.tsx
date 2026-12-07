@@ -535,7 +535,7 @@ export default function ExperimentsPage() {
             Experiments &amp; Monetization
           </h1>
           <p className="text-xs text-muted-foreground">
-            Learn. Build. Document. Publish. Earn. — Anchor every technical study to a market pain point, GitHub evidence, and monetization routes.
+            Learn. Build. Document. Publish. — Anchor every technical study to a market pain point, GitHub evidence, and optional publishing or monetization routes.
           </p>
         </div>
 

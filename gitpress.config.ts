@@ -69,7 +69,7 @@ export interface GitPressConfig {
 export const gitpressConfig: GitPressConfig = {
   site: {
     name: "Fintech AI Toolbox",
-    tagline: "Learn. Build. Document. Publish. Earn. — Practical Financial Engineering, AI Agents, Java Production Systems & Reproducible Labs.",
+    tagline: "Learn. Build. Document. Publish. — Practical Financial Engineering, AI Agents, Java Production Systems & Reproducible Labs.",
     author: "Jonatas Emidio",
     authorRole: "Staff Software Engineer — Fintech, Java & AI Engineering",
     bio: "Hands-on engineering lab exploring Financial Engineering, AI Agents, Java production systems, and data integration pipelines — turning real market pains into reproducible open-source proof and technical publications.",
@@ -168,7 +168,7 @@ export const gitpressConfig: GitPressConfig = {
     },
     {
       name: "GitPress Studio",
-      description: "Open-source (Apache 2.0) Git-native Learning & Content Business Platform powering Fintech AI Toolbox.",
+      description: "Open-source (Apache 2.0) Git-native Learning & Content Publishing Platform powering Fintech AI Toolbox.",
       repoUrl: "https://github.com/jonatasemidio/gitpress-studio",
       tags: ["Next.js", "shadcn/ui", "GitHub API", "Apache-2.0"],
       status: "Open Source",
