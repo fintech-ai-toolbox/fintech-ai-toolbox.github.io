@@ -1,5 +1,12 @@
 export type ContentFormat = "blog" | "linkedin" | "x-twitter" | "newsletter";
 
+export type PublicationId =
+  | "financial-engineering"
+  | "ai-engineering"
+  | "java-production-engineering"
+  | "engineering-optimization"
+  | "developer-tools-integration";
+
 export type SocialChannelId =
   | "linkedin"
   | "x-twitter"
@@ -16,6 +23,14 @@ export interface FormatConfig {
   maxChars?: number;
   threadDelimiter?: string;
   defaultTone: string;
+}
+
+export interface PublicationConfig {
+  id: PublicationId;
+  name: string;
+  focus: string;
+  description: string;
+  accent: string;
 }
 
 export interface GitPressConfig {
@@ -36,6 +51,8 @@ export interface GitPressConfig {
     };
   };
   contentRoot: string;
+  experimentsFolder: string;
+  publications: Record<PublicationId, PublicationConfig>;
   formats: Record<ContentFormat, FormatConfig>;
   activeChannels: SocialChannelId[];
   defaultAIProvider: AIProviderId;
@@ -49,29 +66,70 @@ export interface GitPressConfig {
   }>;
 }
 
+/**
+ * Upstream Open-Source Default Configuration (Apache 2.0).
+ * Fork this repository under your own project name (e.g. `my-engineering-lab`)
+ * and customize `site`, `publications`, `projects`, and `content/` with your own work.
+ */
 export const gitpressConfig: GitPressConfig = {
   site: {
     name: "GitPress Studio",
-    tagline: "Git-native engineering writing, content pipeline & automated multi-channel publishing.",
-    author: "Jonatas Emidio",
-    authorRole: "Staff Software Engineer & Tooling Builder",
-    bio: "Building deterministic developer tools, high-performance compilers, and open-source publishing workflows powered directly by Git.",
-    githubUsername: "jonatasemidio",
-    defaultRepo: "jonatasemidio/gitpress-studio",
+    tagline: "Learn. Build. Document. Publish. Earn. — Git-native Learning & Content Platform.",
+    author: "Your Name",
+    authorRole: "Software Engineer & Technical Writer",
+    bio: "Open-source GitPress Studio starter. Fork this repository under your own project name, edit gitpress.config.ts, replace the sample content/, and connect your tokens in /studio/integrations.",
+    githubUsername: "your-github-username",
+    defaultRepo: "your-github-username/your-content-repo",
     defaultBranch: "main",
     socialLinks: {
-      github: "https://github.com/jonatasemidio",
-      linkedin: "https://linkedin.com/in/jonatasemidio",
-      twitter: "https://x.com/jonatasemidio",
+      github: "https://github.com/jonatasemidio/gitpress-studio",
     },
   },
   contentRoot: "content",
+  experimentsFolder: "experiments",
+  publications: {
+    "financial-engineering": {
+      id: "financial-engineering",
+      name: "Financial Engineering",
+      focus: "Fintech, payments, ledgers, reconciliation",
+      description: "Idempotency, double-entry ledgers, settlement rails, and financial data integrity.",
+      accent: "emerald",
+    },
+    "ai-engineering": {
+      id: "ai-engineering",
+      name: "AI Engineering",
+      focus: "LLMs, agents, RAG, HITL",
+      description: "Production agent architectures, evaluation loops, and domain-grounded AI systems.",
+      accent: "violet",
+    },
+    "java-production-engineering": {
+      id: "java-production-engineering",
+      name: "Java Production Engineering",
+      focus: "Java, Quarkus, Kafka, JVM",
+      description: "Low-latency JVM tuning, event-driven backends, and resilient production architecture.",
+      accent: "amber",
+    },
+    "engineering-optimization": {
+      id: "engineering-optimization",
+      name: "Engineering & Optimization",
+      focus: "Benchmarks, quality, deterministic remediation",
+      description: "Static analysis, performance profiling, reproducible benchmarks, and code quality.",
+      accent: "blue",
+    },
+    "developer-tools-integration": {
+      id: "developer-tools-integration",
+      name: "Developer Tools & Integration",
+      focus: "Data pipelines, connectors, databases, APIs",
+      description: "Hands-on integration labs with modern developer infrastructure and open-source tools.",
+      accent: "sky",
+    },
+  },
   formats: {
     blog: {
       id: "blog",
       label: "Blog",
       folder: "blog",
-      defaultTone: "deep technical breakdown with code blocks and architecture takeaways",
+      defaultTone: "deep technical breakdown with reproducible code blocks and architecture takeaways",
     },
     linkedin: {
       id: "linkedin",
@@ -98,31 +156,24 @@ export const gitpressConfig: GitPressConfig = {
   activeChannels: ["linkedin", "x-twitter", "bluesky", "mastodon", "buttondown"],
   defaultAIProvider: "gemini",
   promptTones: {
-    blog: "Authoritative, practical, architecture-first with concrete code examples and trade-off analysis.",
+    blog: "Authoritative, practical, architecture-first with reproducible code examples and trade-off analysis.",
     linkedin: "Strong opening hook, scannable short paragraphs, 3-5 bulleted engineering lessons, conversational closing question.",
     "x-twitter": "High-signal technical thread. First tweet hooks with the problem/metric, middle tweets unpack architecture, last tweet links to the repo. Separate tweets with --- on its own line.",
     newsletter: "Direct-to-inbox engineering essay with a clear subject-ready intro, structured sections, and one concrete takeaway.",
   },
   projects: [
     {
-      name: "GitPress Studio",
-      description: "Dual-mode open-source portfolio and Git-native multi-channel content studio with encrypted GitHub Actions Secret sync.",
+      name: "Sample: Financial Data Integration Lab",
+      description: "Starter lab example demonstrating how to tie a market problem, reproducible repo, and monetization opportunities together.",
       repoUrl: "https://github.com/jonatasemidio/gitpress-studio",
-      tags: ["Next.js", "shadcn/ui", "GitHub API", "TypeScript"],
-      status: "Open Source",
+      tags: ["Data Integration", "Docker", "Fintech"],
+      status: "Experiment",
     },
     {
-      name: "Rust Lexer Engine",
-      description: "Zero-copy streaming tokenizer written in Rust with deterministic span tracking and incremental reparsing.",
-      repoUrl: "https://github.com/jonatasemidio/rust-lexer",
-      tags: ["Rust", "Compilers", "Performance"],
-      status: "Active",
-    },
-    {
-      name: "Riffter Pipeline Harness",
-      description: "Composable deterministic plugin harness & bounded verification loop for AI-assisted software engineering.",
-      repoUrl: "https://github.com/jonatasemidio/riffter",
-      tags: ["Java", "Rust", "SDLC", "Verification"],
+      name: "GitPress Studio (Upstream)",
+      description: "Apache 2.0 open-source Git-native Learning & Content Business Platform with encrypted GitHub Actions Secret sync.",
+      repoUrl: "https://github.com/jonatasemidio/gitpress-studio",
+      tags: ["Next.js", "shadcn/ui", "Apache-2.0"],
       status: "Open Source",
     },
   ],

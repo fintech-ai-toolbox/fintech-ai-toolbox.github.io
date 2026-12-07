@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { Suspense, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
+  Copy,
   FileUp,
+  FlaskConical,
   FolderGit2,
   Loader2,
   SaveAll,
@@ -11,13 +13,14 @@ import {
   Wand2,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { ContentFormat } from "@config";
+import type { ContentFormat, PublicationId } from "@config";
 import type { GeneratedVariant } from "@/lib/ai-generator";
 import {
   buildContentPath,
   computePlatformMetrics,
   CONTENT_FORMATS,
 } from "@/lib/content-model";
+import { buildExperimentContextForAI } from "@/lib/experiments-model";
 import { useStudio } from "@/components/studio/studio-context";
 import { FormatBadge } from "@/components/studio/format-badges";
 import {
@@ -34,23 +37,49 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-const FORMAT_LABELS: Record<ContentFormat, string> = {
+const FORMAT_LABELS: Record<ContentFormat | "publisher-pitch", string> = {
   blog: "Blog Post",
   linkedin: "LinkedIn Post",
   "x-twitter": "X Thread",
   newsletter: "Newsletter",
+  "publisher-pitch": "Publisher Pitch",
 };
 
-export default function AIGeneratorPage() {
+function AIGeneratorInner() {
   const router = useRouter();
-  const { vault, saveItem } = useStudio();
+  const searchParams = useSearchParams();
+  const preselectedExp = searchParams.get("experiment") ?? "";
+  const { vault, saveItem, experiments } = useStudio();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [githubUrl, setGithubUrl] = useState("");
+  const initialExperiment = experiments.find(
+    (e) => e.frontmatter.slug === preselectedExp
+  );
+
+  const [selectedExperimentSlug, setSelectedExperimentSlug] = useState<string>(
+    initialExperiment?.frontmatter.slug ?? "none"
+  );
+  const [selectedPublication, setSelectedPublication] = useState<
+    PublicationId | undefined
+  >(initialExperiment?.frontmatter.publication);
+  const [githubUrl, setGithubUrl] = useState(
+    initialExperiment?.frontmatter.repo_url ?? ""
+  );
   const [fetchingGithub, setFetchingGithub] = useState(false);
-  const [projectName, setProjectName] = useState("");
-  const [sourceNotes, setSourceNotes] = useState("");
+  const [projectName, setProjectName] = useState(
+    initialExperiment?.frontmatter.title ?? ""
+  );
+  const [sourceNotes, setSourceNotes] = useState(
+    initialExperiment ? buildExperimentContextForAI(initialExperiment) : ""
+  );
   const [customTone, setCustomTone] = useState("");
   const [selectedFormats, setSelectedFormats] = useState<ContentFormat[]>([
     "blog",
@@ -58,10 +87,26 @@ export default function AIGeneratorPage() {
     "x-twitter",
     "newsletter",
   ]);
+  const [includePublisherPitch, setIncludePublisherPitch] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [savingAll, setSavingAll] = useState(false);
   const [variants, setVariants] = useState<GeneratedVariant[]>([]);
   const [activeTab, setActiveTab] = useState<string>("blog");
+
+  function handleSelectExperiment(slug: string) {
+    setSelectedExperimentSlug(slug);
+    if (slug === "none") {
+      setSelectedPublication(undefined);
+      return;
+    }
+    const exp = experiments.find((e) => e.frontmatter.slug === slug);
+    if (!exp) return;
+    setSelectedPublication(exp.frontmatter.publication);
+    setProjectName(exp.frontmatter.title);
+    setGithubUrl(exp.frontmatter.repo_url);
+    setSourceNotes(buildExperimentContextForAI(exp));
+    toast.success(`Loaded context from experiment "${exp.frontmatter.title}"`);
+  }
 
   function toggleFormat(format: ContentFormat, checked: boolean) {
     setSelectedFormats((prev) =>
@@ -118,10 +163,12 @@ export default function AIGeneratorPage() {
 
   async function handleGenerate() {
     if (!sourceNotes.trim()) {
-      toast.error("Paste study notes, upload a .md file, or import a GitHub URL");
+      toast.error(
+        "Paste study notes, select an experiment, upload a .md file, or import a GitHub URL"
+      );
       return;
     }
-    if (selectedFormats.length === 0) {
+    if (selectedFormats.length === 0 && !includePublisherPitch) {
       toast.error("Select at least one output format");
       return;
     }
@@ -135,6 +182,7 @@ export default function AIGeneratorPage() {
           sourceNotes,
           projectName,
           formats: selectedFormats,
+          includePublisherPitch,
           provider: vault.ai.provider,
           apiKey: vault.ai.apiKey,
           model: vault.ai.model,
@@ -165,30 +213,48 @@ export default function AIGeneratorPage() {
     }
   }
 
-  function updateVariantBody(format: ContentFormat, nextBody: string) {
+  function updateVariantBody(
+    format: ContentFormat | "publisher-pitch",
+    nextBody: string
+  ) {
     setVariants((prev) =>
       prev.map((v) => (v.format === format ? { ...v, body: nextBody } : v))
     );
   }
 
-  function updateVariantTitle(format: ContentFormat, nextTitle: string) {
+  function updateVariantTitle(
+    format: ContentFormat | "publisher-pitch",
+    nextTitle: string
+  ) {
     setVariants((prev) =>
       prev.map((v) => (v.format === format ? { ...v, title: nextTitle } : v))
     );
   }
 
   async function handleSaveAllDrafts() {
-    if (variants.length === 0) return;
+    const saveable = variants.filter(
+      (v): v is GeneratedVariant & { format: ContentFormat } =>
+        v.format !== "publisher-pitch"
+    );
+    if (saveable.length === 0) {
+      toast.info("Publisher pitches can be copied directly; select content formats to save to content/.");
+      return;
+    }
+
     setSavingAll(true);
     try {
       const results = await Promise.all(
-        variants.map((variant) =>
+        saveable.map((variant) =>
           saveItem({
             path: buildContentPath(variant.format, variant.slug),
             frontmatter: {
               title: variant.title,
               slug: variant.slug,
               format: variant.format,
+              ...(selectedPublication ? { publication: selectedPublication } : {}),
+              ...(selectedExperimentSlug !== "none"
+                ? { experiment_slug: selectedExperimentSlug }
+                : {}),
               status: "draft",
               publish_date: "",
               source_project: projectName.trim(),
@@ -209,6 +275,9 @@ export default function AIGeneratorPage() {
     }
   }
 
+  const totalSelected =
+    selectedFormats.length + (includePublisherPitch ? 1 : 0);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-2">
@@ -217,11 +286,15 @@ export default function AIGeneratorPage() {
             Multi-Format AI Generator
           </h1>
           <p className="text-xs text-muted-foreground">
-            Turn raw study notes, Markdown files, or GitHub repos/commits into ready-to-review drafts across every channel.
+            Turn an Engineering Lab experiment, raw study notes, Markdown files, or GitHub repos into drafts &amp; publisher pitches.
           </p>
         </div>
         <Badge variant="outline" className="font-mono text-xs">
-          Provider: {vault.ai.provider} ({vault.ai.apiKey || vault.ai.provider === "ollama" ? "Live" : "Local Template Mode"})
+          Provider: {vault.ai.provider} (
+          {vault.ai.apiKey || vault.ai.provider === "ollama"
+            ? "Live"
+            : "Local Template Mode"}
+          )
         </Badge>
       </div>
 
@@ -230,11 +303,44 @@ export default function AIGeneratorPage() {
           <CardHeader>
             <CardTitle className="text-base">Source Material</CardTitle>
             <CardDescription className="text-xs">
-              Import a GitHub repository/commit, drop a{" "}
+              Load an experiment, import a GitHub repository/commit, drop a{" "}
               <code className="font-mono">.md</code> file, or paste raw notes.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            {experiments.length > 0 && (
+              <div className="space-y-1.5">
+                <Label className="text-xs flex items-center gap-1.5">
+                  <FlaskConical className="size-3.5 text-muted-foreground" />
+                  Load from Engineering Lab Experiment
+                </Label>
+                <Select
+                  value={selectedExperimentSlug}
+                  onValueChange={(val) => {
+                    if (val) handleSelectExperiment(val);
+                  }}
+                >
+                  <SelectTrigger className="w-full h-8 text-xs">
+                    <SelectValue>
+                      {selectedExperimentSlug === "none"
+                        ? "Choose an experiment (optional)"
+                        : experiments.find(
+                            (e) => e.frontmatter.slug === selectedExperimentSlug
+                          )?.frontmatter.title ?? selectedExperimentSlug}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">None (manual input)</SelectItem>
+                    {experiments.map((exp) => (
+                      <SelectItem key={exp.path} value={exp.frontmatter.slug}>
+                        {exp.frontmatter.title}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+
             <div className="space-y-1.5">
               <Label htmlFor="gh-source-url" className="text-xs">
                 GitHub Repo or Commit URL
@@ -274,7 +380,7 @@ export default function AIGeneratorPage() {
                   id="gen-project"
                   value={projectName}
                   onChange={(e) => setProjectName(e.target.value)}
-                  placeholder="e.g. Rust Lexer Engine"
+                  placeholder="e.g. Financial Data Lab"
                   className="h-8 text-xs"
                 />
               </div>
@@ -314,7 +420,7 @@ export default function AIGeneratorPage() {
                   e.preventDefault();
                   void handleFileUpload(e.dataTransfer.files?.[0] ?? null);
                 }}
-                rows={8}
+                rows={7}
                 placeholder="Paste architecture notes, benchmarks, snippets, or drag a .md file here..."
                 className="font-mono text-xs leading-5"
               />
@@ -351,6 +457,13 @@ export default function AIGeneratorPage() {
                     </label>
                   );
                 })}
+                <label className="col-span-2 flex items-center gap-2 text-xs font-medium cursor-pointer pt-1 border-t border-border/60">
+                  <Checkbox
+                    checked={includePublisherPitch}
+                    onCheckedChange={(val) => setIncludePublisherPitch(Boolean(val))}
+                  />
+                  <span>Publisher Pitch / Proposal Outline (Community Writing Programs)</span>
+                </label>
               </div>
             </div>
 
@@ -365,8 +478,7 @@ export default function AIGeneratorPage() {
               ) : (
                 <Sparkles className="size-4" />
               )}
-              Generate {selectedFormats.length} Variant
-              {selectedFormats.length === 1 ? "" : "s"}
+              Generate {totalSelected} Variant{totalSelected === 1 ? "" : "s"}
             </Button>
           </CardContent>
         </Card>
@@ -405,7 +517,7 @@ export default function AIGeneratorPage() {
                   No variants generated yet
                 </p>
                 <p className="text-xs text-muted-foreground max-w-sm">
-                  Add your study notes or import a GitHub repo on the left, pick your target channels, and click Generate.
+                  Select an experiment or paste your study notes on the left, pick your target formats, and click Generate.
                 </p>
               </div>
             ) : (
@@ -419,7 +531,14 @@ export default function AIGeneratorPage() {
                 </TabsList>
 
                 {variants.map((variant) => {
-                  const metrics = computePlatformMetrics(variant.format, variant.body);
+                  const isPitch = variant.format === "publisher-pitch";
+                  const metrics = !isPitch
+                    ? computePlatformMetrics(
+                        variant.format as ContentFormat,
+                        variant.body
+                      )
+                    : null;
+
                   return (
                     <TabsContent
                       key={variant.format}
@@ -428,23 +547,53 @@ export default function AIGeneratorPage() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <FormatBadge format={variant.format} />
+                          {isPitch ? (
+                            <Badge variant="secondary" className="text-xs">
+                              Publisher Pitch
+                            </Badge>
+                          ) : (
+                            <FormatBadge format={variant.format as ContentFormat} />
+                          )}
                           <span className="text-xs font-mono text-muted-foreground">
-                            {buildContentPath(variant.format, variant.slug)}
+                            {isPitch
+                              ? "Copy & paste into publisher submission form"
+                              : buildContentPath(
+                                  variant.format as ContentFormat,
+                                  variant.slug
+                                )}
                           </span>
                         </div>
-                        <Badge
-                          variant={metrics.isOverLimit ? "destructive" : "secondary"}
-                          className="font-mono text-[11px]"
-                        >
-                          {variant.format === "x-twitter" && metrics.threadParts
-                            ? `${metrics.threadParts.length} tweets · max ${Math.max(
-                                ...metrics.threadParts.map((p) => p.chars)
-                              )}/280`
-                            : metrics.limit
-                              ? `${metrics.charCount.toLocaleString()}/${metrics.limit.toLocaleString()} chars`
-                              : `${metrics.wordCount} words`}
-                        </Badge>
+
+                        {isPitch ? (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="h-7 text-xs gap-1.5"
+                            onClick={() => {
+                              void navigator.clipboard.writeText(variant.body);
+                              toast.success("Publisher pitch copied to clipboard");
+                            }}
+                          >
+                            <Copy className="size-3" />
+                            Copy Pitch
+                          </Button>
+                        ) : (
+                          metrics && (
+                            <Badge
+                              variant={metrics.isOverLimit ? "destructive" : "secondary"}
+                              className="font-mono text-[11px]"
+                            >
+                              {variant.format === "x-twitter" && metrics.threadParts
+                                ? `${metrics.threadParts.length} tweets · max ${Math.max(
+                                    ...metrics.threadParts.map((p) => p.chars)
+                                  )}/280`
+                                : metrics.limit
+                                  ? `${metrics.charCount.toLocaleString()}/${metrics.limit.toLocaleString()} chars`
+                                  : `${metrics.wordCount} words`}
+                            </Badge>
+                          )
+                        )}
                       </div>
 
                       <div className="space-y-1">
@@ -475,5 +624,19 @@ export default function AIGeneratorPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function AIGeneratorPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="text-xs text-muted-foreground py-12 text-center">
+          Loading AI Generator...
+        </div>
+      }
+    >
+      <AIGeneratorInner />
+    </Suspense>
   );
 }

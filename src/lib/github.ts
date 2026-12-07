@@ -10,6 +10,13 @@ import {
   sortContentItems,
   validateContentPath,
 } from "./content-model";
+import {
+  type ExperimentFrontmatter,
+  type ExperimentItem,
+  parseExperimentMarkdown,
+  serializeExperimentMarkdown,
+  validateExperimentPath,
+} from "./experiments-model";
 
 export interface GitHubRepoConfig {
   repo: string; // "owner/name"
@@ -271,6 +278,136 @@ export async function testGitHubConnection(
       error: err instanceof Error ? err.message : "GitHub connection failed",
     };
   }
+}
+
+export async function listAllExperiments(
+  config: GitHubRepoConfig,
+  octokitClient?: Octokit
+): Promise<ExperimentItem[]> {
+  const { owner, repo } = parseRepoSlug(config.repo);
+  const octokit = octokitClient ?? createOctokit(config.token);
+  const dirPath = `${gitpressConfig.contentRoot}/${gitpressConfig.experimentsFolder}`;
+
+  try {
+    const response = await octokit.repos.getContent({
+      owner,
+      repo,
+      path: dirPath,
+      ref: config.branch,
+    });
+    if (!Array.isArray(response.data)) return [];
+    const mdFiles = response.data.filter(
+      (entry) => entry.type === "file" && entry.name.endsWith(".md")
+    );
+    const loaded = await Promise.all(
+      mdFiles.map(async (fileEntry) => {
+        const fileRes = await octokit.repos.getContent({
+          owner,
+          repo,
+          path: fileEntry.path,
+          ref: config.branch,
+        });
+        if (Array.isArray(fileRes.data) || fileRes.data.type !== "file") {
+          return null;
+        }
+        const raw = Buffer.from(fileRes.data.content ?? "", "base64").toString(
+          "utf8"
+        );
+        return parseExperimentMarkdown(fileEntry.path, raw, fileRes.data.sha);
+      })
+    );
+    return loaded
+      .filter((item): item is ExperimentItem => item !== null)
+      .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title));
+  } catch (err: unknown) {
+    const status = (err as { status?: number })?.status;
+    if (status === 404) return [];
+    throw err;
+  }
+}
+
+export async function saveExperimentFile(
+  config: GitHubRepoConfig,
+  filePath: string,
+  frontmatter: ExperimentFrontmatter,
+  body: string,
+  options?: { sha?: string; commitMessage?: string; octokitClient?: Octokit }
+): Promise<ExperimentItem> {
+  const safePath = validateExperimentPath(filePath);
+  const { owner, repo } = parseRepoSlug(config.repo);
+  const octokit = options?.octokitClient ?? createOctokit(config.token);
+
+  let sha = options?.sha;
+  if (!sha) {
+    try {
+      const existing = await octokit.repos.getContent({
+        owner,
+        repo,
+        path: safePath,
+        ref: config.branch,
+      });
+      if (!Array.isArray(existing.data) && existing.data.type === "file") {
+        sha = existing.data.sha;
+      }
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status;
+      if (status !== 404) throw err;
+    }
+  }
+
+  const serialized = serializeExperimentMarkdown(frontmatter, body);
+  const encoded = Buffer.from(serialized, "utf8").toString("base64");
+  const commitMessage =
+    options?.commitMessage ??
+    `experiment(${frontmatter.stage}): update "${frontmatter.title}"`;
+
+  const res = await octokit.repos.createOrUpdateFileContents({
+    owner,
+    repo,
+    path: safePath,
+    branch: config.branch,
+    message: commitMessage,
+    content: encoded,
+    ...(sha ? { sha } : {}),
+  });
+
+  return parseExperimentMarkdown(safePath, serialized, res.data.content?.sha);
+}
+
+export async function deleteExperimentFile(
+  config: GitHubRepoConfig,
+  filePath: string,
+  sha?: string,
+  octokitClient?: Octokit
+): Promise<void> {
+  const safePath = validateExperimentPath(filePath);
+  const { owner, repo } = parseRepoSlug(config.repo);
+  const octokit = octokitClient ?? createOctokit(config.token);
+
+  let targetSha = sha;
+  if (!targetSha) {
+    const existing = await octokit.repos.getContent({
+      owner,
+      repo,
+      path: safePath,
+      ref: config.branch,
+    });
+    if (!Array.isArray(existing.data) && existing.data.type === "file") {
+      targetSha = existing.data.sha;
+    }
+  }
+  if (!targetSha) {
+    throw new Error(`Could not resolve SHA to delete ${safePath}`);
+  }
+
+  await octokit.repos.deleteFile({
+    owner,
+    repo,
+    path: safePath,
+    branch: config.branch,
+    message: `experiment: delete ${safePath}`,
+    sha: targetSha,
+  });
 }
 
 export async function fetchGitHubSource(

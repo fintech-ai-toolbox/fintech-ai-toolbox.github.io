@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
       sourceNotes?: string;
       projectName?: string;
       formats?: unknown[];
+      includePublisherPitch?: boolean;
       provider?: AIProviderId;
       apiKey?: string;
       model?: string;
@@ -38,6 +39,7 @@ export async function POST(req: NextRequest) {
       sourceNotes: body.sourceNotes,
       projectName: body.projectName,
       formats,
+      includePublisherPitch: Boolean(body.includePublisherPitch),
       provider: body.provider ?? "gemini",
       apiKey: body.apiKey,
       model: body.model,

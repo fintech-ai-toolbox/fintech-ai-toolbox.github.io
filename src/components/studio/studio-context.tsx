@@ -3,6 +3,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 import type { ContentFrontmatter, ContentItem } from "@/lib/content-model";
+import type {
+  ExperimentFrontmatter,
+  ExperimentItem,
+} from "@/lib/experiments-model";
 import {
   clearVaultFromLocalStorage,
   DEFAULT_VAULT,
@@ -18,6 +22,7 @@ interface StudioContextValue {
   resetVault: () => void;
   storageMode: "local" | "github";
   items: ContentItem[];
+  experiments: ExperimentItem[];
   loadingItems: boolean;
   refreshItems: (overrideVault?: IntegrationsVault) => Promise<void>;
   saveItem: (payload: {
@@ -28,6 +33,14 @@ interface StudioContextValue {
     body: string;
   }) => Promise<ContentItem | null>;
   deleteItem: (item: ContentItem) => Promise<boolean>;
+  saveExperiment: (payload: {
+    path?: string;
+    sha?: string;
+    commitMessage?: string;
+    frontmatter: ExperimentFrontmatter;
+    body: string;
+  }) => Promise<ExperimentItem | null>;
+  deleteExperiment: (experiment: ExperimentItem) => Promise<boolean>;
   selectedItem: ContentItem | null;
   setSelectedItem: (item: ContentItem | null) => void;
   newPostOpen: boolean;
@@ -54,6 +67,7 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
   const [vaultLoaded, setVaultLoaded] = useState(false);
   const [storageMode, setStorageMode] = useState<"local" | "github">("local");
   const [items, setItems] = useState<ContentItem[]>([]);
+  const [experiments, setExperiments] = useState<ExperimentItem[]>([]);
   const [loadingItems, setLoadingItems] = useState(true);
   const [selectedItem, setSelectedItem] = useState<ContentItem | null>(null);
   const [newPostOpen, setNewPostOpen] = useState(false);
@@ -68,24 +82,34 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
       const activeVault = overrideVault ?? vault;
       setLoadingItems(true);
       try {
-        const res = await fetch("/api/content", {
-          headers: buildGitHubHeaders(activeVault),
-          cache: "no-store",
-        });
-        if (res.status === 401) {
+        const headers = buildGitHubHeaders(activeVault);
+        const [contentRes, expRes] = await Promise.all([
+          fetch("/api/content", { headers, cache: "no-store" }),
+          fetch("/api/experiments", { headers, cache: "no-store" }),
+        ]);
+
+        if (contentRes.status === 401 || expRes.status === 401) {
           setAuthState((prev) => ({ ...prev, required: true, authenticated: false }));
           return;
         }
-        const data = (await res.json()) as {
+
+        const contentData = (await contentRes.json()) as {
           mode?: "local" | "github";
           items?: ContentItem[];
           error?: string;
         };
-        if (!res.ok) {
-          throw new Error(data.error ?? "Failed to fetch content");
+        if (!contentRes.ok) {
+          throw new Error(contentData.error ?? "Failed to fetch content");
         }
-        setStorageMode(data.mode ?? "local");
-        setItems(data.items ?? []);
+        setStorageMode(contentData.mode ?? "local");
+        setItems(contentData.items ?? []);
+
+        if (expRes.ok) {
+          const expData = (await expRes.json()) as {
+            experiments?: ExperimentItem[];
+          };
+          setExperiments(expData.experiments ?? []);
+        }
       } catch (err: unknown) {
         toast.error(err instanceof Error ? err.message : "Failed to load content");
       } finally {
@@ -213,6 +237,66 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
     [vault, refreshItems, selectedItem]
   );
 
+  const saveExperiment = useCallback(
+    async (payload: {
+      path?: string;
+      sha?: string;
+      commitMessage?: string;
+      frontmatter: ExperimentFrontmatter;
+      body: string;
+    }): Promise<ExperimentItem | null> => {
+      try {
+        const res = await fetch("/api/experiments", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...buildGitHubHeaders(vault),
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = (await res.json()) as {
+          experiment?: ExperimentItem;
+          error?: string;
+        };
+        if (!res.ok || !data.experiment) {
+          throw new Error(data.error ?? "Failed to save experiment");
+        }
+        await refreshItems(vault);
+        return data.experiment;
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Save experiment failed");
+        return null;
+      }
+    },
+    [vault, refreshItems]
+  );
+
+  const deleteExperiment = useCallback(
+    async (experiment: ExperimentItem): Promise<boolean> => {
+      try {
+        const res = await fetch("/api/experiments", {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            ...buildGitHubHeaders(vault),
+          },
+          body: JSON.stringify({ path: experiment.path, sha: experiment.sha }),
+        });
+        const data = (await res.json()) as { ok?: boolean; error?: string };
+        if (!res.ok) {
+          throw new Error(data.error ?? "Failed to delete experiment");
+        }
+        await refreshItems(vault);
+        toast.success(`Deleted experiment ${experiment.frontmatter.title}`);
+        return true;
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Delete experiment failed");
+        return false;
+      }
+    },
+    [vault, refreshItems]
+  );
+
   const unlockStudio = useCallback(
     async (passphrase: string): Promise<boolean> => {
       const res = await fetch("/api/auth/session", {
@@ -242,10 +326,13 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
         resetVault,
         storageMode,
         items,
+        experiments,
         loadingItems,
         refreshItems,
         saveItem,
         deleteItem,
+        saveExperiment,
+        deleteExperiment,
         selectedItem,
         setSelectedItem,
         newPostOpen,

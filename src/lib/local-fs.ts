@@ -10,6 +10,13 @@ import {
   sortContentItems,
   validateContentPath,
 } from "./content-model";
+import {
+  type ExperimentFrontmatter,
+  type ExperimentItem,
+  parseExperimentMarkdown,
+  serializeExperimentMarkdown,
+  validateExperimentPath,
+} from "./experiments-model";
 
 function resolveRepoRoot(rootDir?: string): string {
   return rootDir ? path.resolve(rootDir) : process.cwd();
@@ -97,12 +104,72 @@ export async function deleteLocalContentFile(
 
 export async function ensureContentDirectories(rootDir?: string): Promise<void> {
   const base = resolveRepoRoot(rootDir);
-  await Promise.all(
-    (CONTENT_FORMATS as ContentFormat[]).map((format) => {
+  await Promise.all([
+    ...(CONTENT_FORMATS as ContentFormat[]).map((format) => {
       const folder = gitpressConfig.formats[format].folder;
       return fs.mkdir(path.join(base, gitpressConfig.contentRoot, folder), {
         recursive: true,
       });
+    }),
+    fs.mkdir(
+      path.join(base, gitpressConfig.contentRoot, gitpressConfig.experimentsFolder),
+      { recursive: true }
+    ),
+  ]);
+}
+
+export async function listLocalExperiments(
+  rootDir?: string
+): Promise<ExperimentItem[]> {
+  const base = resolveRepoRoot(rootDir);
+  const dirPath = path.join(
+    base,
+    gitpressConfig.contentRoot,
+    gitpressConfig.experimentsFolder
+  );
+
+  let entries: string[];
+  try {
+    entries = await fs.readdir(dirPath);
+  } catch {
+    return [];
+  }
+
+  const mdEntries = entries.filter((entry) => entry.endsWith(".md"));
+  const loaded = await Promise.all(
+    mdEntries.map(async (entry) => {
+      const relPath = `${gitpressConfig.contentRoot}/${gitpressConfig.experimentsFolder}/${entry}`;
+      const raw = await fs.readFile(path.join(dirPath, entry), "utf8");
+      return parseExperimentMarkdown(relPath, raw);
     })
   );
+
+  return loaded.sort((a, b) =>
+    a.frontmatter.title.localeCompare(b.frontmatter.title)
+  );
+}
+
+export async function saveLocalExperimentFile(
+  filePath: string,
+  frontmatter: ExperimentFrontmatter,
+  body: string,
+  rootDir?: string
+): Promise<ExperimentItem> {
+  const safeRelPath = validateExperimentPath(filePath);
+  const base = resolveRepoRoot(rootDir);
+  const fullPath = path.join(base, safeRelPath);
+
+  await fs.mkdir(path.dirname(fullPath), { recursive: true });
+  const serialized = serializeExperimentMarkdown(frontmatter, body);
+  await fs.writeFile(fullPath, serialized, "utf8");
+  return parseExperimentMarkdown(safeRelPath, serialized);
+}
+
+export async function deleteLocalExperimentFile(
+  filePath: string,
+  rootDir?: string
+): Promise<void> {
+  const safeRelPath = validateExperimentPath(filePath);
+  const base = resolveRepoRoot(rootDir);
+  await fs.unlink(path.join(base, safeRelPath));
 }

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   CalendarDays,
   ExternalLink,
+  FlaskConical,
   GitBranch,
   LayoutList,
   Lock,
@@ -27,6 +28,7 @@ import { Label } from "@/components/ui/label";
 
 const NAV_ITEMS = [
   { href: "/studio", label: "Content Queue", icon: LayoutList },
+  { href: "/studio/experiments", label: "Experiments & Labs", icon: FlaskConical },
   { href: "/studio/generate", label: "AI Generator", icon: Sparkles },
   { href: "/studio/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/studio/integrations", label: "Integrations", icon: Settings2 },

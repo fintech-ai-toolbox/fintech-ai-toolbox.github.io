@@ -8,6 +8,7 @@ export interface GenerateContentRequest {
   sourceNotes: string;
   projectName?: string;
   formats: ContentFormat[];
+  includePublisherPitch?: boolean;
   provider: AIProviderId;
   apiKey?: string;
   model?: string;
@@ -16,7 +17,7 @@ export interface GenerateContentRequest {
 }
 
 export interface GeneratedVariant {
-  format: ContentFormat;
+  format: ContentFormat | "publisher-pitch";
   title: string;
   slug: string;
   summary: string;
@@ -33,12 +34,25 @@ export const DEFAULT_MODELS: Record<AIProviderId, string> = {
 };
 
 export function buildSystemPromptForFormat(
-  format: ContentFormat,
+  format: ContentFormat | "publisher-pitch",
   customTone?: string
 ): string {
-  const tone = customTone?.trim() || gitpressConfig.promptTones[format];
+  const tone =
+    customTone?.trim() ||
+    (format === "publisher-pitch"
+      ? "concise, commercial-ready technical editorial pitch for community writing programs"
+      : gitpressConfig.promptTones[format]);
 
   switch (format) {
+    case "publisher-pitch":
+      return [
+        "You are an experienced technical author pitching a hands-on engineering tutorial to a developer community writing program (e.g. Airbyte, InfoQ, Baeldung, Supabase).",
+        `Tone & style: ${tone}`,
+        "Requirements:",
+        "- Structure clearly with: Proposed Title, Target Audience, Market Problem Solved, Reproducible GitHub Lab Scope, Detailed Section Outline (5-6 headings), and Expected Takeaways.",
+        "- Keep it crisp, concrete, and ready to paste into a publisher submission form.",
+        "- Return ONLY the Markdown pitch (no YAML frontmatter).",
+      ].join("\n");
     case "blog":
       return [
         "You are an expert staff software engineer writing a deep technical blog post.",
@@ -126,7 +140,7 @@ export function extractHeuristicTags(
 }
 
 function buildDeterministicTemplate(
-  format: ContentFormat,
+  format: ContentFormat | "publisher-pitch",
   title: string,
   sourceNotes: string,
   projectName?: string
@@ -147,6 +161,25 @@ function buildDeterministicTemplate(
         ];
 
   const projectLabel = projectName?.trim() || "this project";
+
+  if (format === "publisher-pitch") {
+    return [
+      `# Editorial Pitch: ${title}`,
+      "",
+      "## 1. Market Problem & Why Now",
+      `Engineering teams building with **${projectLabel}** frequently run into real-world reliability and integration gaps that generic quickstarts ignore.`,
+      "",
+      "## 2. Reproducible GitHub Companion Lab",
+      "- Synthetic dataset + Docker Compose one-command setup",
+      "- Automated verification tests and measurable outcomes",
+      "",
+      "## 3. Proposed Article Outline",
+      ...safeBullets.map((b, i) => `${i + 1}. ${b}`),
+      "",
+      "## 4. Target Reader & Takeaway",
+      "Senior/Staff engineers who want a production-minded reference architecture they can clone and run locally in under 5 minutes.",
+    ].join("\n");
+  }
 
   if (format === "blog") {
     return [
@@ -344,9 +377,18 @@ export async function generateMultiFormatContent(
     .filter(Boolean)
     .join("\n\n");
 
+  const targetFormats: Array<ContentFormat | "publisher-pitch"> = [
+    ...req.formats,
+    ...(req.includePublisherPitch ? (["publisher-pitch"] as const) : []),
+  ];
+
   const results = await Promise.all(
-    req.formats.map(async (format): Promise<GeneratedVariant> => {
+    targetFormats.map(async (format): Promise<GeneratedVariant> => {
       const systemPrompt = buildSystemPromptForFormat(format, req.customTone);
+      const formatLabel =
+        format === "publisher-pitch"
+          ? "Publisher Pitch"
+          : gitpressConfig.formats[format].label;
       if (hasLiveCredentials) {
         const body = await callProviderLLM(req.provider, systemPrompt, userPrompt, {
           apiKey: req.apiKey,
@@ -357,7 +399,7 @@ export async function generateMultiFormatContent(
           format,
           title,
           slug,
-          summary: `${gitpressConfig.formats[format].label} draft generated via ${req.provider}.`,
+          summary: `${formatLabel} draft generated via ${req.provider}.`,
           tags,
           body,
           mode: "live-ai",
@@ -374,7 +416,7 @@ export async function generateMultiFormatContent(
         format,
         title,
         slug,
-        summary: `${gitpressConfig.formats[format].label} draft structured from your notes (configure an AI key in Integrations for live LLM output).`,
+        summary: `${formatLabel} draft structured from your notes (configure an AI key in Integrations for live LLM output).`,
         tags,
         body,
         mode: "local-template",

@@ -1,10 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Calendar, FileText, Terminal } from "lucide-react";
-import gitpressConfig from "@config";
+import { ArrowRight, ArrowUpRight, Calendar, FileText, Layers, Terminal } from "lucide-react";
+import gitpressConfig, { type PublicationId } from "@config";
 import { listPublicBlogPosts } from "@/lib/local-fs";
 import { computePlatformMetrics } from "@/lib/content-model";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
@@ -22,13 +28,14 @@ function formatShortDate(iso?: string): string {
 
 export default async function PublicPortfolioPage() {
   const posts = await listPublicBlogPosts();
+  const publications = Object.values(gitpressConfig.publications);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-16">
       <section className="space-y-5">
         <Badge variant="secondary" className="font-mono text-xs gap-1.5">
           <Terminal className="size-3" />
-          Dual-Mode Git-Native Portfolio & Studio
+          Learn. Build. Document. Publish. Earn. · Apache 2.0
         </Badge>
         <div className="space-y-3">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
@@ -45,9 +52,43 @@ export default async function PublicPortfolioPage() {
               <ArrowRight className="size-4" />
             </Button>
           </Link>
-          <Link href="/studio/generate">
-            <Button variant="outline">Launch AI Generator</Button>
+          <Link href="/studio/experiments">
+            <Button variant="outline">Experiments &amp; Labs</Button>
           </Link>
+          <Link href="/studio/integrations">
+            <Button variant="ghost">Setup &amp; Keys</Button>
+          </Link>
+        </div>
+      </section>
+
+      <section id="publications" className="space-y-4">
+        <div className="flex items-center justify-between border-b border-border pb-3">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight flex items-center gap-2">
+              <Layers className="size-4 text-muted-foreground" />
+              Thematic Publications
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Organized by domain track in{" "}
+              <code className="font-mono text-xs">gitpress.config.ts</code>.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {publications.map((pub) => (
+            <Card key={pub.id} className="bg-muted/15">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm">{pub.name}</CardTitle>
+                <CardDescription className="text-xs font-mono">
+                  {pub.focus}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="pt-0 text-xs text-muted-foreground leading-relaxed">
+                {pub.description}
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </section>
 
@@ -70,13 +111,22 @@ export default async function PublicPortfolioPage() {
         {posts.length === 0 ? (
           <Card>
             <CardContent className="py-10 text-center text-sm text-muted-foreground">
-              No published blog posts yet. Open <Link href="/studio" className="underline">GitPress Studio</Link> to publish your first article.
+              No published blog posts yet. Open{" "}
+              <Link href="/studio" className="underline">
+                GitPress Studio
+              </Link>{" "}
+              to publish your first article.
             </CardContent>
           </Card>
         ) : (
           <div className="grid gap-4">
             {posts.map((post) => {
               const metrics = computePlatformMetrics("blog", post.body);
+              const pub = post.frontmatter.publication
+                ? gitpressConfig.publications[
+                    post.frontmatter.publication as PublicationId
+                  ]
+                : null;
               return (
                 <Link
                   key={post.path}
@@ -91,9 +141,9 @@ export default async function PublicPortfolioPage() {
                           {formatShortDate(post.frontmatter.publish_date)}
                         </span>
                         <div className="flex items-center gap-2">
-                          {post.frontmatter.source_project && (
+                          {pub && (
                             <Badge variant="secondary" className="text-[11px]">
-                              {post.frontmatter.source_project}
+                              {pub.name}
                             </Badge>
                           )}
                           <span className="inline-flex items-center gap-1">
@@ -135,7 +185,7 @@ export default async function PublicPortfolioPage() {
       <section id="projects" className="space-y-5">
         <div className="border-b border-border pb-3">
           <h2 className="text-xl font-semibold tracking-tight">
-            Featured Open-Source Projects
+            Featured Open-Source Projects &amp; Labs
           </h2>
           <p className="text-sm text-muted-foreground">
             Configured declaratively in{" "}
@@ -143,7 +193,7 @@ export default async function PublicPortfolioPage() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {gitpressConfig.projects.map((project) => (
             <Card key={project.name} className="flex flex-col justify-between">
               <CardHeader className="pb-3">

@@ -1,4 +1,4 @@
-import type { AIProviderId } from "@config";
+import gitpressConfig, { type AIProviderId } from "@config";
 
 export interface IntegrationsVault {
   github: {
@@ -40,8 +40,8 @@ export interface IntegrationsVault {
 
 export const DEFAULT_VAULT: IntegrationsVault = {
   github: {
-    repo: "jonatasemidio/gitpress-studio",
-    branch: "main",
+    repo: gitpressConfig.site.defaultRepo,
+    branch: gitpressConfig.site.defaultBranch,
     token: "",
   },
   ai: {

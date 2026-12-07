@@ -18,7 +18,10 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { ContentFormat } from "@config";
+import gitpressConfig, {
+  type ContentFormat,
+  type PublicationId,
+} from "@config";
 import {
   CONTENT_FORMATS,
   CONTENT_STATUSES,
@@ -26,6 +29,7 @@ import {
   type ContentStatus,
   slugify,
 } from "@/lib/content-model";
+import { PUBLICATION_IDS } from "@/lib/experiments-model";
 import { useStudio } from "@/components/studio/studio-context";
 import { FormatBadge, StatusBadge } from "@/components/studio/format-badges";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -69,6 +73,7 @@ export default function ContentPipelinePage() {
   const { items, loadingItems, setSelectedItem, saveItem, deleteItem } = useStudio();
   const [formatTab, setFormatTab] = useState<FormatTab>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [publicationFilter, setPublicationFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const counts = useMemo(() => {
@@ -94,6 +99,12 @@ export default function ContentPipelinePage() {
       if (statusFilter !== "all" && item.frontmatter.status !== statusFilter) {
         return false;
       }
+      if (
+        publicationFilter !== "all" &&
+        item.frontmatter.publication !== publicationFilter
+      ) {
+        return false;
+      }
       if (!q) return true;
       const haystack = [
         item.frontmatter.title,
@@ -105,7 +116,7 @@ export default function ContentPipelinePage() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [items, formatTab, statusFilter, searchQuery]);
+  }, [items, formatTab, statusFilter, publicationFilter, searchQuery]);
 
   async function handleQuickStatus(item: ContentItem, nextStatus: ContentStatus) {
     const saved = await saveItem({
@@ -168,12 +179,25 @@ export default function ContentPipelinePage() {
       {
         id: "source_project",
         accessorFn: (row) => row.frontmatter.source_project || "--",
-        header: "Source Project",
-        cell: ({ row }) => (
-          <span className="text-xs text-muted-foreground">
-            {row.original.frontmatter.source_project || "--"}
-          </span>
-        ),
+        header: "Publication / Project",
+        cell: ({ row }) => {
+          const fm = row.original.frontmatter;
+          const pub = fm.publication
+            ? gitpressConfig.publications[fm.publication]
+            : null;
+          return (
+            <div className="space-y-0.5">
+              {pub && (
+                <div className="text-xs font-medium text-foreground">
+                  {pub.name}
+                </div>
+              )}
+              <div className="text-[11px] text-muted-foreground">
+                {fm.source_project || "--"}
+              </div>
+            </div>
+          );
+        },
       },
       {
         id: "format",
@@ -309,6 +333,29 @@ export default function ContentPipelinePage() {
               className="pl-8 h-8 text-xs"
             />
           </div>
+
+          <Select
+            value={publicationFilter}
+            onValueChange={(val) => {
+              if (val) setPublicationFilter(val);
+            }}
+          >
+            <SelectTrigger className="w-44 h-8 text-xs">
+              <SelectValue>
+                {publicationFilter === "all"
+                  ? "All Publications"
+                  : gitpressConfig.publications[publicationFilter as PublicationId]?.name}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Publications</SelectItem>
+              {PUBLICATION_IDS.map((id) => (
+                <SelectItem key={id} value={id}>
+                  {gitpressConfig.publications[id].name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
           <Select
             value={statusFilter}

@@ -8,15 +8,22 @@ import {
   GitCommitHorizontal,
   Loader2,
   Save,
+  ShieldAlert,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import gitpressConfig, { type PublicationId } from "@config";
 import {
   computePlatformMetrics,
   type ContentItem,
   type ContentStatus,
   CONTENT_STATUSES,
 } from "@/lib/content-model";
+import {
+  EXCLUSIVITY_RULES,
+  type ExclusivityRule,
+  PUBLICATION_IDS,
+} from "@/lib/experiments-model";
 import { useStudio } from "./studio-context";
 import { FormatBadge, StatusBadge } from "./format-badges";
 import { MarkdownPreview } from "@/components/markdown-preview";
@@ -55,11 +62,21 @@ function parseInitialDate(iso: string): { date?: Date; time: string } {
 }
 
 function ReviewSheetForm({ item }: { item: ContentItem }) {
-  const { setSelectedItem, saveItem, deleteItem, storageMode } = useStudio();
+  const { setSelectedItem, saveItem, deleteItem, storageMode, experiments } =
+    useStudio();
   const initialSchedule = parseInitialDate(item.frontmatter.publish_date);
 
   const [title, setTitle] = useState(item.frontmatter.title);
   const [sourceProject, setSourceProject] = useState(item.frontmatter.source_project);
+  const [publication, setPublication] = useState<string>(
+    item.frontmatter.publication ?? "none"
+  );
+  const [experimentSlug, setExperimentSlug] = useState<string>(
+    item.frontmatter.experiment_slug ?? "none"
+  );
+  const [exclusivity, setExclusivity] = useState<ExclusivityRule>(
+    item.frontmatter.exclusivity ?? "non-exclusive"
+  );
   const [tagsInput, setTagsInput] = useState(item.frontmatter.tags.join(", "));
   const [summary, setSummary] = useState(item.frontmatter.summary ?? "");
   const [status, setStatus] = useState<ContentStatus>(item.frontmatter.status);
@@ -104,6 +121,11 @@ function ReviewSheetForm({ item }: { item: ContentItem }) {
           ...item.frontmatter,
           title: title.trim() || item.frontmatter.title,
           source_project: sourceProject.trim(),
+          publication:
+            publication !== "none" ? (publication as PublicationId) : undefined,
+          experiment_slug:
+            experimentSlug !== "none" ? experimentSlug : undefined,
+          exclusivity,
           tags: tagsInput
             .split(",")
             .map((t) => t.trim())
@@ -209,6 +231,91 @@ function ReviewSheetForm({ item }: { item: ContentItem }) {
             />
           </div>
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="space-y-1.5">
+            <Label className="text-xs">Publication</Label>
+            <Select
+              value={publication}
+              onValueChange={(val) => {
+                if (val) setPublication(val);
+              }}
+            >
+              <SelectTrigger className="w-full h-8 text-xs">
+                <SelectValue>
+                  {publication === "none"
+                    ? "None"
+                    : gitpressConfig.publications[publication as PublicationId]?.name}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">None</SelectItem>
+                {PUBLICATION_IDS.map((id) => (
+                  <SelectItem key={id} value={id}>
+                    {gitpressConfig.publications[id].name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Linked Experiment</Label>
+            <Select
+              value={experimentSlug}
+              onValueChange={(val) => {
+                if (val) setExperimentSlug(val);
+              }}
+            >
+              <SelectTrigger className="w-full h-8 text-xs">
+                <SelectValue>
+                  {experimentSlug === "none"
+                    ? "Unlinked"
+                    : experiments.find((e) => e.frontmatter.slug === experimentSlug)
+                        ?.frontmatter.title ?? experimentSlug}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">Unlinked</SelectItem>
+                {experiments.map((exp) => (
+                  <SelectItem key={exp.path} value={exp.frontmatter.slug}>
+                    {exp.frontmatter.title}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Exclusivity</Label>
+            <Select
+              value={exclusivity}
+              onValueChange={(val) => {
+                if (val) setExclusivity(val as ExclusivityRule);
+              }}
+            >
+              <SelectTrigger className="w-full h-8 text-xs">
+                <SelectValue>{exclusivity}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {EXCLUSIVITY_RULES.map((rule) => (
+                  <SelectItem key={rule} value={rule}>
+                    {rule}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {exclusivity === "exclusive-article" && (
+          <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">
+            <ShieldAlert className="size-4 shrink-0 mt-0.5" />
+            <p>
+              <strong>Exclusive Publisher Contract:</strong> Verify publisher reuse terms before publishing full text to your personal blog. Prefer derivative summaries on LinkedIn/X linking to the publisher URL.
+            </p>
+          </div>
+        )}
 
         <Separator />
 

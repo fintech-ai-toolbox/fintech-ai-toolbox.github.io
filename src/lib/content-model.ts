@@ -1,5 +1,9 @@
 import matter from "gray-matter";
-import gitpressConfig, { type ContentFormat } from "@config";
+import gitpressConfig, {
+  type ContentFormat,
+  type PublicationId,
+} from "@config";
+import type { ExclusivityRule } from "./experiments-model";
 
 export type ContentStatus = "draft" | "review" | "approved" | "published";
 
@@ -21,6 +25,9 @@ export interface ContentFrontmatter {
   title: string;
   slug: string;
   format: ContentFormat;
+  publication?: PublicationId;
+  experiment_slug?: string;
+  exclusivity?: ExclusivityRule;
   status: ContentStatus;
   publish_date: string;
   source_project: string;
@@ -157,10 +164,32 @@ export function parseContentMarkdown(
           .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
           .join(" ");
 
+  const validPublications = Object.keys(gitpressConfig.publications);
+  const publication =
+    typeof data.publication === "string" && validPublications.includes(data.publication)
+      ? (data.publication as PublicationId)
+      : undefined;
+
+  const validExclusivities: ExclusivityRule[] = [
+    "non-exclusive",
+    "canonical-allowed",
+    "exclusive-article",
+  ];
+  const exclusivity =
+    typeof data.exclusivity === "string" &&
+    validExclusivities.includes(data.exclusivity as ExclusivityRule)
+      ? (data.exclusivity as ExclusivityRule)
+      : undefined;
+
   const frontmatter: ContentFrontmatter = {
     title,
     slug,
     format,
+    ...(publication ? { publication } : {}),
+    ...(typeof data.experiment_slug === "string" && data.experiment_slug.trim()
+      ? { experiment_slug: slugify(data.experiment_slug) }
+      : {}),
+    ...(exclusivity ? { exclusivity } : {}),
     status,
     publish_date: normalizeDateField(data.publish_date),
     source_project:
@@ -195,6 +224,11 @@ export function serializeContentMarkdown(
     title: frontmatter.title.trim(),
     slug: slugify(frontmatter.slug || frontmatter.title),
     format: frontmatter.format,
+    ...(frontmatter.publication ? { publication: frontmatter.publication } : {}),
+    ...(frontmatter.experiment_slug?.trim()
+      ? { experiment_slug: slugify(frontmatter.experiment_slug) }
+      : {}),
+    ...(frontmatter.exclusivity ? { exclusivity: frontmatter.exclusivity } : {}),
     status: frontmatter.status,
     publish_date: frontmatter.publish_date || "",
     source_project: frontmatter.source_project || "",

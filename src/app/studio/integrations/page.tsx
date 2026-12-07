@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import {
+  BookOpen,
   CheckCircle2,
   CloudUpload,
   Eye,
@@ -42,6 +43,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 function SecretInput({
   id,
@@ -224,6 +233,94 @@ function IntegrationsVaultForm({
         </div>
 
         <div className="flex items-center gap-2">
+          <Sheet>
+            <SheetTrigger
+              render={
+                <Button variant="outline" size="sm" className="gap-1.5 text-xs" />
+              }
+            >
+              <BookOpen className="size-3.5" />
+              Keys &amp; Setup Guide
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-full sm:max-w-xl overflow-y-auto p-5 space-y-4"
+            >
+              <SheetHeader className="p-0">
+                <SheetTitle className="text-base">
+                  Integrations &amp; API Keys Setup Guide
+                </SheetTitle>
+                <SheetDescription className="text-xs">
+                  Full markdown reference also lives in{" "}
+                  <code className="font-mono">docs/INTEGRATIONS_GUIDE.md</code>.
+                </SheetDescription>
+              </SheetHeader>
+
+              <div className="space-y-4 text-xs leading-relaxed text-muted-foreground">
+                <div className="space-y-1">
+                  <p className="font-semibold text-foreground">
+                    1. Fork First (Apache 2.0 Workflow)
+                  </p>
+                  <p>
+                    Fork or clone <code className="font-mono">gitpress-studio</code> under your own project name (e.g.{" "}
+                    <code className="font-mono">your-user/my-engineering-lab</code>), update{" "}
+                    <code className="font-mono">gitpress.config.ts</code>, and point this vault to your fork — not the upstream repo.
+                  </p>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-1">
+                  <p className="font-semibold text-foreground">
+                    2. GitHub Fine-Grained Personal Access Token
+                  </p>
+                  <p>
+                    GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens → Select <strong>Only select repositories</strong> (your fork) → Grant{" "}
+                    <code className="font-mono">Contents: Read and write</code> and{" "}
+                    <code className="font-mono">Secrets: Read and write</code>.
+                  </p>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-1">
+                  <p className="font-semibold text-foreground">3. AI Providers</p>
+                  <ul className="list-disc pl-4 space-y-1">
+                    <li><strong>Gemini:</strong> Google AI Studio → Get API key (<code className="font-mono">gemini-2.5-flash</code>).</li>
+                    <li><strong>OpenAI:</strong> platform.openai.com → API keys (<code className="font-mono">gpt-4o-mini</code>).</li>
+                    <li><strong>Anthropic:</strong> console.anthropic.com → API keys (<code className="font-mono">claude-3-5-sonnet-latest</code>).</li>
+                    <li><strong>Ollama Local:</strong> Run <code className="font-mono">ollama serve</code> and use <code className="font-mono">http://localhost:11434</code> (no API key needed).</li>
+                  </ul>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-1">
+                  <p className="font-semibold text-foreground">4. Social Channels</p>
+                  <ul className="list-disc pl-4 space-y-1">
+                    <li><strong>LinkedIn:</strong> Create app at linkedin.com/developers, enable <em>Share on LinkedIn</em> + <em>Sign In with OpenID Connect</em>, request OAuth token with <code className="font-mono">w_member_social</code>, and fetch your <code className="font-mono">sub</code> from <code className="font-mono">GET /v2/userinfo</code> to form <code className="font-mono">urn:li:person:&lt;sub&gt;</code>.</li>
+                    <li><strong>X (Twitter):</strong> developer.x.com → App Settings → User authentication (Read &amp; Write) → Generate Consumer API Key/Secret + OAuth 1.0a Access Token/Secret.</li>
+                    <li><strong>Bluesky:</strong> Settings → Privacy and Security → App Passwords → Add App Password.</li>
+                    <li><strong>Mastodon:</strong> Preferences → Development → New Application (<code className="font-mono">write:statuses</code>).</li>
+                    <li><strong>Buttondown:</strong> Settings → API → Copy API Key.</li>
+                  </ul>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-1">
+                  <p className="font-semibold text-foreground">
+                    5. Sync to GitHub Actions Secrets
+                  </p>
+                  <p>
+                    Click <strong>Save Encrypted Vault</strong> (AES-GCM in browser), then click{" "}
+                    <strong>Sync Tokens to GitHub Secrets</strong> (<code className="font-mono">libsodium</code> sealed box). Test with GitHub Actions → <em>GitPress Auto-Publish</em> → <em>Run workflow (dry_run: true)</em>.
+                  </p>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+
           <Button
             variant="outline"
             size="sm"
