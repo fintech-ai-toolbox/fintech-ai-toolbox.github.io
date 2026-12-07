@@ -22,6 +22,6 @@ Three habits that turn engineering study into public proof:
 
 - Define the pain first: track schema drift and reconciliation gaps on synthetic financial feeds.
 - Ship reproducible evidence: Docker Compose + automated validation tests in a public GitHub repo.
-- Map monetization & exclusivity up front: know whether the anchor tutorial belongs to a community writing program before cross-posting.
+- Map publication channels & exclusivity up front: know where the anchor tutorial will live before cross-posting.
 
 Replace this sample post in your fork via /studio!

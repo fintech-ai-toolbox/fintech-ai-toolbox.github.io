@@ -14,21 +14,21 @@ evidence:
   automated_tests: true
   benchmarks_recorded: false
 monetization:
-  - publisher: "Airbyte"
-    program: "Write for the Community"
+  - publisher: "Open-Source Community"
+    program: "Technical Tutorial"
     product: "Airbyte"
     problem: "Financial data integration"
     deliverable: "Reproducible end-to-end tutorial"
-    exclusivity: "exclusive-article"
-    compensation: "Per current community program terms"
-    status: "pitch"
-  - publisher: "Direct / Independent"
-    program: "Consulting & Workshop"
+    exclusivity: "non-exclusive"
+    compensation: ""
+    status: "research"
+  - publisher: "Fintech AI Toolbox"
+    program: "Architecture Case Study"
     product: "Financial Data Pipeline Architecture"
     problem: "Multi-source financial reconciliation"
-    deliverable: "Workshop outline + technical case study"
+    deliverable: "Architecture notes + technical case study"
     exclusivity: "non-exclusive"
-    compensation: "Commercial pipeline"
+    compensation: ""
     status: "research"
 ---
 

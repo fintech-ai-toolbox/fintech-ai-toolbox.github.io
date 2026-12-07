@@ -21,6 +21,6 @@ Each block below is validated against the 280-character limit and published as a
 - Market pain point
 - Learning goals
 - Reproducible GitHub repo & tests
-- Monetization opportunities & exclusivity rules
+- Publication channels & exclusivity rules
 ---
 3/ Fork GitPress Studio (Apache 2.0) into your own content repo, configure your keys in `/studio/integrations`, and replace these sample drafts with your own experiments.

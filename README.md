@@ -31,7 +31,7 @@ npm run studio
 
 - **Public Portfolio:** `http://localhost:3000`
 - **Content Pipeline:** `http://localhost:3000/studio`
-- **Experiments & Monetization:** `http://localhost:3000/studio/experiments`
+- **Experiments & Labs:** `http://localhost:3000/studio/experiments`
 - **AI Generator:** `http://localhost:3000/studio/generate`
 - **Integrations & Keys Vault:** `http://localhost:3000/studio/integrations`
 

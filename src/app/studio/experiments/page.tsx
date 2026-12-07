@@ -5,9 +5,9 @@ import Link from "next/link";
 import {
   CheckCircle2,
   CircleDashed,
-  DollarSign,
   ExternalLink,
   FlaskConical,
+  Globe,
   Loader2,
   Plus,
   Save,
@@ -142,7 +142,7 @@ function ExperimentEditorForm({
     );
     if (validOpps.length === 0) {
       toast.error(
-        "Add at least one monetization opportunity (even in 'research' status) before saving"
+        "Add at least one publication route (even in 'research' status) before saving"
       );
       return;
     }
@@ -190,7 +190,7 @@ function ExperimentEditorForm({
           {experiment ? `Edit Experiment: ${fm?.title}` : "New Engineering Lab Experiment"}
         </SheetTitle>
         <SheetDescription className="text-xs">
-          Define the market pain point, verifiable GitHub evidence, and at least one monetization route before investing deep build time.
+          Define the engineering problem, verifiable GitHub evidence, and at least one publication route before investing deep build time.
         </SheetDescription>
       </SheetHeader>
 
@@ -336,11 +336,11 @@ function ExperimentEditorForm({
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold flex items-center gap-1.5">
-                <DollarSign className="size-3.5 text-emerald-600" />
-                Monetization Opportunities (Required ≥ 1)
+                <Globe className="size-3.5 text-emerald-600" />
+                Publication &amp; Distribution Routes (Required ≥ 1)
               </p>
               <p className="text-[11px] text-muted-foreground">
-                Track multiple routes (publisher program, consulting, workshop) and enforce contract exclusivity.
+                Track target publications or community channels and enforce exclusivity rules.
               </p>
             </div>
             <Button
@@ -408,7 +408,7 @@ function ExperimentEditorForm({
                 <Input
                   value={op.compensation}
                   onChange={(e) => updateOpp(idx, "compensation", e.target.value)}
-                  placeholder="Potential Compensation / Terms"
+                  placeholder="Optional Notes / Terms"
                   className="h-8 text-xs"
                 />
               </div>
@@ -532,10 +532,10 @@ export default function ExperimentsPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">
-            Experiments &amp; Monetization
+            Experiments &amp; Labs
           </h1>
           <p className="text-xs text-muted-foreground">
-            Learn. Build. Document. Publish. — Anchor every technical study to a market pain point, GitHub evidence, and optional publishing or monetization routes.
+            Learn. Build. Document. Publish. — Anchor every technical study to a real engineering problem, verifiable GitHub evidence, and publication channels.
           </p>
         </div>
 
@@ -576,7 +576,7 @@ export default function ExperimentsPage() {
             <FlaskConical className="size-7 mx-auto text-muted-foreground/70" />
             <p className="text-sm font-medium">No experiments tracked yet</p>
             <p className="text-xs text-muted-foreground">
-              Start by recording a market problem and monetization opportunity before coding.
+              Start by recording an engineering problem and publication route before coding.
             </p>
             <Button size="sm" variant="outline" onClick={openNew} className="mt-2">
               Create First Experiment
@@ -683,7 +683,7 @@ export default function ExperimentsPage() {
 
                   <div className="space-y-1.5">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Monetization Routes ({fm.monetization.length})
+                      Publication Routes ({fm.monetization.length})
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                       {fm.monetization.map((op, idx) => (

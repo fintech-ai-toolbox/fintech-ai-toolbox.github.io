@@ -37,4 +37,4 @@ Instead of studying a tool in isolation for two weeks, start by creating an expe
 
 - A concrete market pain point
 - Verifiable engineering evidence (reproducible repo, tests, benchmarks)
-- One or more monetization routes (`Research -> Pitch -> Accepted -> Published -> Paid`) with clear exclusivity rules
+- Clear publication targets and channel distribution rules (`non-exclusive`, `canonical-allowed`, or `exclusive-article`)
