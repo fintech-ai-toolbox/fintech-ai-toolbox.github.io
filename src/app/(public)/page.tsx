@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-export const dynamic = "force-dynamic";
+const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 function formatShortDate(iso?: string): string {
   if (!iso) return "Unscheduled";
@@ -46,18 +46,46 @@ export default async function PublicPortfolioPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Link href="/studio">
-            <Button className="gap-1.5">
-              Open Content Studio
-              <ArrowRight className="size-4" />
-            </Button>
-          </Link>
-          <Link href="/studio/experiments">
-            <Button variant="outline">Experiments &amp; Labs</Button>
-          </Link>
-          <Link href="/studio/integrations">
-            <Button variant="ghost">Setup &amp; Keys</Button>
-          </Link>
+          {isStaticExport ? (
+            <>
+              <Link href="/#writing">
+                <Button className="gap-1.5">
+                  Read Engineering Writing
+                  <ArrowRight className="size-4" />
+                </Button>
+              </Link>
+              <Link href="/#projects">
+                <Button variant="outline">Projects &amp; Labs</Button>
+              </Link>
+              {gitpressConfig.site.socialLinks.github && (
+                <a
+                  href={gitpressConfig.site.socialLinks.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Button variant="ghost" className="gap-1.5">
+                    GitHub Organization
+                    <ArrowUpRight className="size-4" />
+                  </Button>
+                </a>
+              )}
+            </>
+          ) : (
+            <>
+              <Link href="/studio">
+                <Button className="gap-1.5">
+                  Open Content Studio
+                  <ArrowRight className="size-4" />
+                </Button>
+              </Link>
+              <Link href="/studio/experiments">
+                <Button variant="outline">Experiments &amp; Labs</Button>
+              </Link>
+              <Link href="/studio/integrations">
+                <Button variant="ghost">Setup &amp; Keys</Button>
+              </Link>
+            </>
+          )}
         </div>
       </section>
 

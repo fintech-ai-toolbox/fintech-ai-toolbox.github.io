@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
-import { GitBranch, ArrowUpRight, PenSquare } from "lucide-react";
+import { ArrowUpRight, PenSquare } from "lucide-react";
 import gitpressConfig from "@config";
 import { Button } from "@/components/ui/button";
+
+const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 export default function PublicLayout({
   children,
@@ -16,9 +19,13 @@ export default function PublicLayout({
             href="/"
             className="flex items-center gap-2 font-semibold tracking-tight text-foreground"
           >
-            <span className="flex size-7 items-center justify-center rounded-md bg-foreground text-background">
-              <GitBranch className="size-4" />
-            </span>
+            <Image
+              src="/org-logo.png"
+              alt={gitpressConfig.site.name}
+              width={28}
+              height={28}
+              className="size-7 rounded-md"
+            />
             <span>{gitpressConfig.site.name}</span>
           </Link>
 
@@ -46,12 +53,14 @@ export default function PublicLayout({
                 <ArrowUpRight className="size-3.5" />
               </a>
             )}
-            <Link href="/studio">
-              <Button size="sm" variant="outline" className="gap-1.5 ml-1">
-                <PenSquare className="size-3.5" />
-                Studio
-              </Button>
-            </Link>
+            {!isStaticExport && (
+              <Link href="/studio">
+                <Button size="sm" variant="outline" className="gap-1.5 ml-1">
+                  <PenSquare className="size-3.5" />
+                  Studio
+                </Button>
+              </Link>
+            )}
           </nav>
         </div>
       </header>
@@ -66,15 +75,30 @@ export default function PublicLayout({
             (Git as the Database)
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/studio" className="hover:text-foreground transition-colors">
-              Open Admin Studio
-            </Link>
-            <Link
-              href="/studio/integrations"
-              className="hover:text-foreground transition-colors"
-            >
-              Integrations Vault
-            </Link>
+            {isStaticExport ? (
+              gitpressConfig.site.socialLinks.github && (
+                <a
+                  href={gitpressConfig.site.socialLinks.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-foreground transition-colors"
+                >
+                  GitHub Organization
+                </a>
+              )
+            ) : (
+              <>
+                <Link href="/studio" className="hover:text-foreground transition-colors">
+                  Open Admin Studio
+                </Link>
+                <Link
+                  href="/studio/integrations"
+                  className="hover:text-foreground transition-colors"
+                >
+                  Integrations Vault
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </footer>

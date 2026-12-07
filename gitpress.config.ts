@@ -74,10 +74,10 @@ export const gitpressConfig: GitPressConfig = {
     authorRole: "Staff Software Engineer — Fintech, Java & AI Engineering",
     bio: "Hands-on engineering lab exploring Financial Engineering, AI Agents, Java production systems, and data integration pipelines — turning real market pains into reproducible open-source proof and technical publications.",
     githubUsername: "jonatasemidio",
-    defaultRepo: "jonatasemidio/fintech-ai-toolbox",
+    defaultRepo: "fintech-ai-toolbox/fintech-ai-toolbox.github.io",
     defaultBranch: "main",
     socialLinks: {
-      github: "https://github.com/jonatasemidio",
+      github: "https://github.com/fintech-ai-toolbox",
       linkedin: "https://linkedin.com/in/jonatasemidio",
       twitter: "https://x.com/jonatasemidio",
     },
@@ -162,7 +162,7 @@ export const gitpressConfig: GitPressConfig = {
     {
       name: "Financial Data Integration Lab",
       description: "Reproducible data integration lab synchronizing synthetic financial feeds with schema evolution checks and reconciliation monitoring.",
-      repoUrl: "https://github.com/jonatasemidio/fintech-ai-toolbox",
+      repoUrl: "https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io",
       tags: ["Fintech", "Airbyte", "Data Quality", "Docker"],
       status: "Experiment",
     },

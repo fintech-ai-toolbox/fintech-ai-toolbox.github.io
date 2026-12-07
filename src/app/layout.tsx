@@ -18,6 +18,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: `${gitpressConfig.site.name} — ${gitpressConfig.site.author}`,
   description: gitpressConfig.site.tagline,
+  icons: {
+    icon: "/org-logo.png",
+    apple: "/org-logo.png",
+  },
 };
 
 export default function RootLayout({

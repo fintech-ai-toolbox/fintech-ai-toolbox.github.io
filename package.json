@@ -7,7 +7,7 @@
     "dev": "next dev",
     "studio": "GITPRESS_MODE=local next dev",
     "build": "next build",
-    "build:static": "GITPRESS_STATIC_EXPORT=true next build",
+    "build:static": "node scripts/build-static.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
