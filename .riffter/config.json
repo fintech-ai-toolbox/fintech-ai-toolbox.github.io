@@ -1,0 +1,17 @@
+{
+  "version" : "0.3.0",
+  "preset" : "boule",
+  "maxInnerFixpointPasses" : 10,
+  "maxOuterIterations" : 5,
+  "pluggedPlugins" : [ "albevs", "orbiet", "boule", "gitpress-quality-gate", "riffty-ts" ],
+  "sinks" : [ {
+    "name" : "local_jsonl",
+    "type" : "FILE",
+    "target" : ".riffter/logs/timeline.jsonl",
+    "strictMode" : true,
+    "filterStatuses" : [ ]
+  } ],
+  "pluginOptions" : { },
+  "requireHumanSeal" : false,
+  "requiredCapabilities" : [ ]
+}

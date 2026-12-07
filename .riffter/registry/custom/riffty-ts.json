@@ -1,0 +1,16 @@
+{
+  "id" : "riffty-ts",
+  "version" : "0.1.0",
+  "description" : "Rust riffty JS/TS type-aware static analyzer scoped to src/ speaking Riffter CLI_JSON",
+  "slot" : "POST_EDIT",
+  "transport" : "CLI_JSON",
+  "command" : "python3",
+  "args" : [ ".riffter/plugins/riffty_ts_gate.py" ],
+  "endpoint" : "",
+  "requiredArtifacts" : [ ],
+  "optionalArtifacts" : [ ],
+  "producesArtifacts" : [ "codecheck.ts" ],
+  "language" : "typescript",
+  "verifiedDeterministic" : true,
+  "skillMarkdown" : "### `riffty-ts`\nRuns the Rust `riffty` static analyzer across `src/` to catch async waterfalls and JS/TS defects."
+}

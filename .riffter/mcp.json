@@ -1,0 +1,8 @@
+{
+  "mcpServers" : {
+    "riffter" : {
+      "command" : "riffter",
+      "args" : [ "mcp", "--repo", "/Users/jonatassouza/bin/dev/gitpress-studio" ]
+    }
+  }
+}

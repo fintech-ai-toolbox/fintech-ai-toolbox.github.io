@@ -1,0 +1,7 @@
+{
+  "plugin" : "orbiet",
+  "specSource" : ".riffter/artifacts/albevs.spec.json",
+  "status" : "PASS",
+  "antiPotemkin" : true,
+  "summary" : "Orbiet verified test integrity invariants (spec=.riffter/artifacts/albevs.spec.json, no E2E runner configured)"
+}

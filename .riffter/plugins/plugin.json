@@ -1,0 +1,16 @@
+{
+  "id": "gitpress-quality-gate",
+  "version": "0.1.0",
+  "description": "Deterministic TypeScript (tsc), ESLint, Vitest, and Next.js production build gate speaking Riffter CLI_JSON",
+  "slot": "POST_EDIT",
+  "transport": "CLI_JSON",
+  "command": "python3",
+  "args": [".riffter/plugins/gitpress_quality_gate.py"],
+  "endpoint": "",
+  "requiredArtifacts": [],
+  "optionalArtifacts": [],
+  "producesArtifacts": ["gitpress.quality"],
+  "language": "typescript",
+  "verifiedDeterministic": true,
+  "skillMarkdown": "### `gitpress-quality-gate`\nRuns `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build` deterministically after every edit."
+}

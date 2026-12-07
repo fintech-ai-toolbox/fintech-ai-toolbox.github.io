@@ -1,0 +1,32 @@
+{
+  "runId" : "run_5096439b6795",
+  "repo" : {
+    "repoRoot" : "/Users/jonatassouza/bin/dev/gitpress-studio",
+    "gitHead" : "UNBORN",
+    "treeHash" : "sha256:cf5a56914e1bb7e8",
+    "changedFiles" : [ ".agents/", ".github/", ".gitignore", ".riffter/", ".riffty/", "AGENTS.md", "LICENSE", "README.md", "components.json", "content/", "eslint.config.mjs", "gitpress.config.ts", "next.config.ts", "package-lock.json", "package.json", "public/", "scripts/", "src/", "tests/", "tsconfig.json", "vitest.config.ts" ],
+    "testAssertionCount" : 78,
+    "skippedTestCount" : 0
+  },
+  "activePluginIds" : [ "albevs", "orbiet", "boule", "gitpress-quality-gate", "riffty-ts" ],
+  "artifactBus" : {
+    "spec.eventstorming" : ".riffter/artifacts/albevs.spec.json",
+    "codecheck.python" : ".riffter/artifacts/riffty.check.json",
+    "demo.e2e" : ".riffter/artifacts/orbiet.demo.json",
+    "audit.affirmations" : ".riffter/artifacts/boule.audit.json",
+    "codecheck.ts" : ".riffter/artifacts/riffty_ts.check.json",
+    "gitpress.quality" : ".riffter/artifacts/gitpress.quality.json"
+  },
+  "history" : [ {
+    "iteration" : 1,
+    "errorTuple" : {
+      "fatalCount" : 0,
+      "diagnosticCount" : 0,
+      "unverifiedAfmCount" : 0,
+      "zero" : true
+    },
+    "errorSignatureHash" : "sha256:ac72368a586a18c1",
+    "checkpointRef" : "run_5096439b6795_start"
+  } ],
+  "lastStatus" : "PASS"
+}
