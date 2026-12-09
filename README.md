@@ -54,4 +54,8 @@ Your personal experiments and articles live inside `content/` and your profile l
 
 ## License
 
-Built on [GitPress Studio](https://github.com/jonatasemidio/gitpress-studio) under the [Apache License 2.0](./LICENSE).
+This repository uses separated licensing for **source code** and **original editorial content** (see [NOTICE](./NOTICE)):
+
+- **Source Code & Infrastructure (`src/`, `scripts/`, configuration, and upstream [GitPress Studio](https://github.com/jonatasemidio/gitpress-studio) code):** licensed under the [**Apache License, Version 2.0**](./LICENSE).
+- **Original Content (`content/`, original articles, posts, tutorials, diagrams, and original media):** licensed under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**](./LICENSE-CONTENT) (see [`content/LICENSE`](./content/LICENSE)).
+- **Third-Party Materials:** external links, quotes, trademarks, and third-party assets remain the property of their respective owners and are governed by their own licenses.
