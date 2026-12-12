@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+films/*/build/
+review/
+out/
+__pycache__/

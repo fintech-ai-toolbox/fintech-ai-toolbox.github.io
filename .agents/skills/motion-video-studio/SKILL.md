@@ -37,7 +37,10 @@ self-review loop with scores, (6) sound placed on a measured beat grid, (7) a hu
 | 7 | **Render + mux** — full render, H.264 yuv420p CRF 16, mux audio. | `out/<slug>.mp4` | Frame count + loudness checked |
 | 8 | **Iterate with human feedback** — e.g. "viewer lacks context → add title as camera pulls out". | `out/<slug>-v2.mp4` | Human approval |
 
-Build long pieces **scene by scene**, never one giant one-shot.
+Build long pieces **scene by scene**, never one giant one-shot. Use the section tool for this:
+**`templates/film.py`** turns a `film.json` (Pain → Solution → Result, ~10 s each) into narration,
+a storyboard to approve, rendered sections, smooth cross-fades, one music bed and the final mix
+([references/section-films.md](references/section-films.md)).
 
 ## 2. Choosing the render path
 
@@ -111,6 +114,7 @@ Bad: real footage, detailed character acting, long pieces in one shot, heavy 3D/
 - [references/source-research.md](references/source-research.md) — full extraction of claims, tips and prompts from the 3 videos
 - [references/motion-studio-rules.md](references/motion-studio-rules.md) — render/look/sound/review contract (FTB edition)
 - [references/prompt-library.md](references/prompt-library.md) — copy-paste prompts (benchmark film, reference-style, XML, Manim, dark channel)
+- [references/section-films.md](references/section-films.md) — **section tool** (film.py): Pain → Solution → Result, 10 s sections, smooth transitions, final assembly
 - [references/free-audio-pipeline.md](references/free-audio-pipeline.md) — **default** free audio: Kokoro voice, focus lo-fi generator, YouTube Audio Library as reference, mix
 - [references/elevenlabs-voiceover.md](references/elevenlabs-voiceover.md) — optional paid voiceover procedure
 - [references/dark-channel-playbook.md](references/dark-channel-playbook.md) — faceless channel production + policy guardrails

@@ -1,0 +1,9 @@
+{
+  "name": "ftb-motion-templates",
+  "private": true,
+  "type": "module",
+  "description": "Render dependencies for the motion-video-studio templates (kept out of the app's package.json).",
+  "dependencies": {
+    "playwright": "^1.56.0"
+  }
+}
