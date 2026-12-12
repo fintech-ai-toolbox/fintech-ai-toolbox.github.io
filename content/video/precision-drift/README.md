@@ -1,8 +1,12 @@
 # Video — Why $0.10 isn't always $0.10 (AI in FinTech, Day 1)
 
-<video src="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/precision-drift/precision-drift.mp4" controls width="100%"></video>
+[![Watch / Download precision-drift.mp4](./poster.jpg)](https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/precision-drift/precision-drift.mp4)
 
-> If the inline player does not appear in your viewer: **[▶ Watch precision-drift.mp4](./precision-drift.mp4)** · [Poster](./poster.jpg)
+<p align="left">
+  <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/precision-drift/precision-drift.mp4">
+    <img src="https://img.shields.io/badge/%E2%96%B6_Download_Video_(MP4)-2.1_MB-48B9A7?style=for-the-badge" alt="Download Video (MP4)" />
+  </a>
+</p>
 
 | Field | Value |
 |---|---|
