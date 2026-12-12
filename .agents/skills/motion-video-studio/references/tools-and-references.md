@@ -16,7 +16,10 @@
 ## Audio
 | Tool | Use | Link |
 |---|---|---|
-| ElevenLabs | Voiceover (TTS), sound effects | https://elevenlabs.io |
+| Kokoro-82M via kokoro-onnx | **Free** local TTS, Apache-2.0, EN-US voices (default narrator) | https://github.com/thewh1teagle/kokoro-onnx |
+| Chatterbox | Free TTS with zero-shot cloning of your own voice (MIT) | https://github.com/resemble-ai/chatterbox |
+| YouTube Audio Library | Free music for YouTube; reference for `lofi_bed.py --like` | https://studio.youtube.com (Audio Library) |
+| ElevenLabs | Optional paid voiceover (TTS), sound effects | https://elevenlabs.io |
 | Python + NumPy (+ SciPy) | Synthesize score and SFX in code | https://numpy.org |
 | librosa | Beat tracking / onset verification → `beats.json` | https://librosa.org |
 | pyloudnorm or ffmpeg `loudnorm` | −14 LUFS integration | https://github.com/csteinmetz1/pyloudnorm |

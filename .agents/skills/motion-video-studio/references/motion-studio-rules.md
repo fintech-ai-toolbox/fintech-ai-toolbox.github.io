@@ -36,10 +36,13 @@ system (visual-identity/DESIGN_SYSTEM_SPEC.md).
   "Research · Engineering · Evidence".
 
 ## Sound
-- Score and SFX synthesized in code (Python + NumPy) unless a track is supplied. No copyrighted samples.
+- Score and SFX synthesized in code (`templates/audio/lofi_bed.py`, focus lo-fi) unless a track is
+  supplied (e.g. YouTube Audio Library). No copyrighted samples.
 - Measure the beat grid (librosa) into `beats.json`; place hits and cuts on measured beats.
 - Integrated loudness −14 LUFS (ffmpeg `loudnorm` or pyloudnorm), true peak ≤ −1 dBTP.
-- Voiceover via @elevenlabs-voiceover.md; key only from `$ELEVENLABS_API_KEY`.
+- Voiceover: EN-US, free local Kokoro (`templates/audio/tts_local.py`, voice `am_michael:0.6,am_puck:0.4`);
+  ElevenLabs optional via @elevenlabs-voiceover.md (key only from `$ELEVENLABS_API_KEY`).
+- Final mix with `templates/audio/mix.sh` (music ducked under voice, −14 LUFS, −1 dBTP).
 
 ## Loop before you show me anything
 1. Render one frame per beat (or 2 fps) as a contact sheet and LOOK at it.

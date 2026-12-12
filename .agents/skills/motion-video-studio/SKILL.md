@@ -33,7 +33,7 @@ self-review loop with scores, (6) sound placed on a measured beat grid, (7) a hu
 | 3 | **Script + shot list / beat table** — what would a narrator say; what is on screen per beat. | `docs/shotlist.md` (or beat table) | **Human OK before any code** |
 | 4 | **Build** — deterministic scene (`window.seek(t)`), FTB tokens, real assets. | `scene.html` / Remotion comp / Manim `scene.py` | Lint + frame renders |
 | 5 | **Self-review loop** — contact sheet, score 1–10 on 6 axes, fix the 3 worst, repeat until all ≥ 8. | `review/contact.png`, `review/scores.md` | All scores ≥ 8 |
-| 6 | **Sound** — synthesized score/SFX on beat grid, optional ElevenLabs voiceover, −14 LUFS. | `audio/*.wav`, `beats.json`, `narration.mp3` | Sync verified |
+| 6 | **Sound** — free pipeline by default: Kokoro EN-US narration (`am_michael:0.6,am_puck:0.4`) + procedural focus lo-fi bed, ducked, −14 LUFS ([free-audio-pipeline.md](references/free-audio-pipeline.md)). ElevenLabs optional. | `audio/narration.wav` + `cues.json`, `audio/music.wav` + `beats.json` | Sync verified |
 | 7 | **Render + mux** — full render, H.264 yuv420p CRF 16, mux audio. | `out/<slug>.mp4` | Frame count + loudness checked |
 | 8 | **Iterate with human feedback** — e.g. "viewer lacks context → add title as camera pulls out". | `out/<slug>-v2.mp4` | Human approval |
 
@@ -111,7 +111,15 @@ Bad: real footage, detailed character acting, long pieces in one shot, heavy 3D/
 - [references/source-research.md](references/source-research.md) — full extraction of claims, tips and prompts from the 3 videos
 - [references/motion-studio-rules.md](references/motion-studio-rules.md) — render/look/sound/review contract (FTB edition)
 - [references/prompt-library.md](references/prompt-library.md) — copy-paste prompts (benchmark film, reference-style, XML, Manim, dark channel)
-- [references/elevenlabs-voiceover.md](references/elevenlabs-voiceover.md) — safe voiceover procedure
+- [references/free-audio-pipeline.md](references/free-audio-pipeline.md) — **default** free audio: Kokoro voice, focus lo-fi generator, YouTube Audio Library as reference, mix
+- [references/elevenlabs-voiceover.md](references/elevenlabs-voiceover.md) — optional paid voiceover procedure
 - [references/dark-channel-playbook.md](references/dark-channel-playbook.md) — faceless channel production + policy guardrails
 - [references/tools-and-references.md](references/tools-and-references.md) — tools, libraries, style references
 - [templates/](templates/) — working deterministic scene, Playwright renderer, contact sheet, Manim scene
+- [templates/audio/](templates/audio/) — `tts_local.py` (Kokoro), `lofi_bed.py` (focus music, `--like` reference), `mix.sh` (ducking + loudness + mux)
+
+## 9. Content language and voice
+
+Video content is **American English**. Narrator: young male, confident (Kokoro blend
+`am_michael:0.6,am_puck:0.4`, speed ~1.05). Write numbers as spoken words in the script; the
+on-screen text keeps numerals. Scene timing is keyed to `cues.json`.

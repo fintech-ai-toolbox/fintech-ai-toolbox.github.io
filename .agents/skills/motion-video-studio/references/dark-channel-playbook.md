@@ -18,7 +18,8 @@ because every episode reuses the same visual system.
 | Research + data | `data/<slug>.json` with sources | Claude + your experiments |
 | Script (hook ≤ 2 s) | `docs/script.md` | Claude, human edit |
 | Shot list / beat table | `docs/shotlist.md` | Claude, **human approval** |
-| Voice | `audio/narration.mp3` | ElevenLabs (licensed voice) |
+| Voice (EN-US) | `audio/narration.wav` + `cues.json` | Kokoro local (free) — ElevenLabs optional |
+| Music | `audio/music.wav` + `beats.json` | `lofi_bed.py` (optionally `--like` a YouTube Audio Library track) |
 | Visuals | `scene.html` / `scenes/*.py` | seek(t) harness / Manim / Remotion |
 | Review | contact sheet + scores ≥ 8 | rules file loop |
 | Mix + render | `out/<slug>.mp4` (16:9) + `out/<slug>-vertical.mp4` (9:16) | FFmpeg |
