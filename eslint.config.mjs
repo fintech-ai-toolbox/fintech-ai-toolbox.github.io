@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local toolchains for the motion-video-studio skill (Python venv, render deps, build output).
+    ".agents/**/.venv/**",
+    ".agents/**/node_modules/**",
+    ".agents/**/build/**",
   ]),
 ]);
 
