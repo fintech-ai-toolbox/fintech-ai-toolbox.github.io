@@ -45,3 +45,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private local skill symlink (lives in fintech-ai-toolbox/ftb-motion-studio)
+.agents/skills/motion-video-studio

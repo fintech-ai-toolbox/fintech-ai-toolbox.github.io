@@ -1,6 +1,0 @@
-models/
-.venv/
-voice-samples/
-*.wav
-*.mp3
-__pycache__/

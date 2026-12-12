@@ -6,7 +6,7 @@ Single source of truth for the Fintech AI Toolbox visual identity and reusable d
 |---|---|
 | [`DESIGN_SYSTEM_SPEC.md`](./DESIGN_SYSTEM_SPEC.md) | Reusable Design System specification v1.0 (component library, A2UI contracts, motion-ready architecture) |
 | [`reference/dashboard-design-reference.html`](./reference/dashboard-design-reference.html) | Static HTML dashboard design reference (tokens, typography, charts, labels, messages) |
-| [`../.agents/skills/motion-video-studio/`](../.agents/skills/motion-video-studio/SKILL.md) | Motion/video skill: benchmark films, animated charts, dark-channel explainers, Manim, deterministic render harness |
+| `fintech-ai-toolbox/ftb-motion-studio` (private repo) | Motion/video toolkit: benchmark films, animated charts, dark-channel explainers, Manim, deterministic render harness |
 
 ## Quick reference
 
