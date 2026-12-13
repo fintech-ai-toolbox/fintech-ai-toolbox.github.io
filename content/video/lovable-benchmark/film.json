@@ -1,0 +1,77 @@
+{
+  "slug": "lovable-benchmark",
+  "title": "Riffty × Lovable: Deterministic Execution & Verifiable Evidence",
+  "format": { "width": 1920, "height": 1080, "fps": 30 },
+  "voice": { "spec": "am_michael:0.6,am_puck:0.4", "speed": 1.05 },
+  "music": { "bpm": 78, "key": "F", "seed": 19, "db": -18 },
+  "transition": { "type": "fade", "duration": 0.8 },
+  "lead": 0.7,
+  "tail": 0.9,
+  "strict": true,
+  "sections": [
+    {
+      "id": "pain",
+      "role": "pain",
+      "duration": 10,
+      "chapter": "The problem",
+      "eyebrow": "EMPIRICAL AUDIT · LOVABLELABS",
+      "headline": "Silent drift at scale.",
+      "sub": "Pinned audit across oj, wide-event, and mcp.",
+      "metric": { "label": "Non-golden JS/TS diagnostics in oj", "from": 0, "value": 360, "decimals": 0 },
+      "series": [3, 8, 15, 32, 94, 360],
+      "seriesLabel": "Cumulative OJ source diagnostics across 6 rules",
+      "points": [
+        "266 await-in-loop & 62 float-promise findings",
+        "Live doc-vs-schema drift in lovablelabs/mcp"
+      ],
+      "narration": [
+        "AI code moves fast.",
+        "On Lovable's OJ, Riffty found three sixty bugs.",
+        "And live drift in MCP."
+      ]
+    },
+    {
+      "id": "solution",
+      "role": "solution",
+      "duration": 10,
+      "chapter": "The approach",
+      "transition": "smoothleft",
+      "eyebrow": "CONSTRAIN · CONTROL · VERIFY",
+      "headline": "Deterministic evidence.",
+      "sub": "Same pure-Rust oxc + tsrs engine as OJ.",
+      "steps": [
+        { "title": "OJ: Safe auto-fix", "caption": "16 byte-offset fixes, 0 Node.js" },
+        { "title": "MCP: Contract tests", "caption": "Catch docs-vs-schema & OAuth drift" },
+        { "title": "Wide-event: Proof", "caption": "Structured OTel & FinOps telemetry" }
+      ],
+      "narration": [
+        "The fix?",
+        "OJ shares Riffty's engine.",
+        "MCP checks contracts.",
+        "Wide-event logs proof."
+      ]
+    },
+    {
+      "id": "result",
+      "role": "result",
+      "duration": 10,
+      "chapter": "The result",
+      "eyebrow": "EMPIRICAL BENCHMARK",
+      "headline": "Zero regressions. Sub-2s.",
+      "sub": "2,234 OJ files scanned in 1.84s · 0 Node.js processes",
+      "metrics": [
+        { "name": "Warm fix pass latency (342 files, ms)", "baseline": 178, "result": 58, "unit": " ms", "decimals": 0 },
+        { "name": "Non-cargo unit tests passing after --fix", "baseline": 338, "result": 338, "unit": "/338", "decimals": 0 }
+      ],
+      "takeaway": "3.07× faster warm pass, 0 regressions.",
+      "method": "Pinned: oj@937edd88, wide-event@bc5a38fe, mcp@d999d198",
+      "source": "Source: RIFFTY_LOVABLE_BENCHMARK_AND_VALUE_ASSESSMENT.md",
+      "narration": [
+        "The result?",
+        "Fifty-eight milliseconds warm.",
+        "Three thirty-eight tests passed.",
+        "Zero regressions."
+      ]
+    }
+  ]
+}
