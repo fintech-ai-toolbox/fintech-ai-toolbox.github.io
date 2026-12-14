@@ -1,6 +1,6 @@
 {
   "slug": "lovable-benchmark",
-  "total": 44.4,
+  "total": 46.4,
   "format": {
     "width": 1920,
     "height": 1080,
@@ -23,19 +23,19 @@
       "transition_duration": 0.8,
       "cues": [
         {
-          "text": "AI writes code fast, but speed without discipline is just faster technical debt.",
+          "text": "AI writes code fast, but speed without discipline just creates expensive surprises.",
           "start": 0.0,
-          "end": 4.59
+          "end": 4.615
         },
         {
-          "text": "So we ran Riffty on Lovable's public repos:",
-          "start": 4.59,
-          "end": 7.057
+          "text": "So we audited Lovable's public repositories with Riffty:",
+          "start": 4.615,
+          "end": 7.729
         },
         {
-          "text": "over two thousand files scanned in under two seconds, three hundred sixty real bugs, and doc drift in MCP.",
-          "start": 7.057,
-          "end": 13.138
+          "text": "over two thousand files checked in under two seconds, uncovering three hundred sixty real issues.",
+          "start": 7.729,
+          "end": 13.122
         }
       ],
       "voice_at": 0.7
@@ -50,24 +50,24 @@
       "transition_duration": 0.8,
       "cues": [
         {
-          "text": "Why this approach? Because guessing is expensive.",
+          "text": "Why this approach? Because guessing in production is expensive.",
           "start": 0.0,
-          "end": 2.672
+          "end": 3.285
         },
         {
-          "text": "First, sixteen byte-exact Rust fixes \u2014 no LLM guesswork.",
-          "start": 2.672,
-          "end": 5.726
+          "text": "First, deterministic automated fixes \u2014 no AI guesswork.",
+          "start": 3.285,
+          "end": 6.152
         },
         {
           "text": "Second, re-run all three hundred thirty-eight tests, because a fix without green tests is just a rumor.",
-          "start": 5.726,
-          "end": 11.343
+          "start": 6.152,
+          "end": 11.522
         },
         {
-          "text": "Third, a second pass to prove convergence, plus MCP contract checks.",
-          "start": 11.343,
-          "end": 15.051
+          "text": "Third, repeat the check to prove stability and verify the docs.",
+          "start": 11.522,
+          "end": 14.807
         }
       ],
       "voice_at": 15.9
@@ -77,24 +77,24 @@
       "role": "result",
       "index": 2,
       "start": 32.4,
-      "length": 12.0,
+      "length": 14.0,
       "transition_out": null,
       "transition_duration": 0.0,
       "cues": [
         {
-          "text": "And the proof?",
+          "text": "And the result?",
           "start": 0.0,
-          "end": 0.724
+          "end": 0.797
         },
         {
-          "text": "All three hundred thirty-eight tests stayed green.",
-          "start": 0.724,
-          "end": 3.309
+          "text": "All three hundred thirty-eight tests stayed green, and repeat verification dropped to fifty-eight milliseconds.",
+          "start": 0.797,
+          "end": 6.694
         },
         {
-          "text": "And the second pass finished in fifty-eight milliseconds with zero extra edits \u2014 three times faster, and provably stable.",
-          "start": 3.309,
-          "end": 9.566
+          "text": "Zero regressions \u2014 full technical details are in the report.",
+          "start": 6.694,
+          "end": 9.882
         }
       ],
       "voice_at": 33.1

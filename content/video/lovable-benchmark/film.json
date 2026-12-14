@@ -1,6 +1,6 @@
 {
   "slug": "lovable-benchmark",
-  "title": "Riffty × Lovable: Scan, Fix, Prove It Twice",
+  "title": "Riffty × Lovable: Safer AI Code, Proven by Tests",
   "format": { "width": 1920, "height": 1080, "fps": 30 },
   "voice": { "spec": "am_liam:0.50,am_puck:0.35,am_echo:0.15", "speed": 1.12 },
   "music": { "bpm": 78, "key": "F", "seed": 19, "db": -18 },
@@ -14,21 +14,21 @@
       "id": "pain",
       "role": "pain",
       "duration": 16,
-      "chapter": "What we tested",
-      "eyebrow": "AUDIT · LOVABLELABS PUBLIC REPOS",
+      "chapter": "The risk",
+      "eyebrow": "AUDIT · LOVABLE OPEN-SOURCE REPOS",
       "headline": "We tested Riffty on Lovable.",
-      "sub": "Fast code is great. Verified code lets you ship.",
-      "metric": { "label": "Files scanned in lovablelabs/oj (in 1.84s)", "from": 0, "value": 2234, "decimals": 0 },
+      "sub": "Fast code is great. Verified code lets you ship with confidence.",
+      "metric": { "label": "Files audited in Lovable's codebase (1.84s)", "from": 0, "value": 2234, "decimals": 0 },
       "series": [3, 8, 15, 32, 94, 360],
-      "seriesLabel": "360 real JS/TS bugs found in OJ source & tests",
+      "seriesLabel": "360 real code issues found in source & tests",
       "points": [
-        "Scanned 2,234 files in 1.84s with zero Node.js",
-        "Caught live doc-vs-tool drift in lovablelabs/mcp"
+        "Audited 2,234 files in under 2 seconds",
+        "Also caught outdated tool docs before teams hit them"
       ],
       "narration": [
-        "AI writes code fast, but speed without discipline is just faster technical debt.",
-        "So we ran Riffty on Lovable's public repos:",
-        "over two thousand files scanned in under two seconds, three hundred sixty real bugs, and doc drift in MCP."
+        "AI writes code fast, but speed without discipline just creates expensive surprises.",
+        "So we audited Lovable's public repositories with Riffty:",
+        "over two thousand files checked in under two seconds, uncovering three hundred sixty real issues."
       ]
     },
     {
@@ -38,39 +38,39 @@
       "chapter": "Why this approach",
       "transition": "smoothleft",
       "eyebrow": "THE APPROACH · WHAT & WHY",
-      "headline": "Scan. Fix. Prove it twice.",
-      "sub": "Every step has a reason — zero blind edits.",
+      "headline": "Fix safely. Prove it twice.",
+      "sub": "Every step reduces delivery risk — zero blind edits.",
       "steps": [
-        { "title": "1. Safe AST auto-fix", "caption": "Why: exact Rust edits, not LLM guesses" },
-        { "title": "2. Re-run 338 tests", "caption": "Why: a fix without tests is a rumor" },
-        { "title": "3. 2nd pass + MCP audit", "caption": "Why: prove convergence & schema parity" }
+        { "title": "1. Automated code fixes", "caption": "Why: deterministic rules, not AI guesses" },
+        { "title": "2. Full test suite run", "caption": "Why: no fix ships without green tests" },
+        { "title": "3. Repeat & doc checks", "caption": "Why: prove stability & keep docs accurate" }
       ],
       "narration": [
-        "Why this approach? Because guessing is expensive.",
-        "First, sixteen byte-exact Rust fixes — no LLM guesswork.",
+        "Why this approach? Because guessing in production is expensive.",
+        "First, deterministic automated fixes — no AI guesswork.",
         "Second, re-run all three hundred thirty-eight tests, because a fix without green tests is just a rumor.",
-        "Third, a second pass to prove convergence, plus MCP contract checks."
+        "Third, repeat the check to prove stability and verify the docs."
       ]
     },
     {
       "id": "result",
       "role": "result",
-      "duration": 12,
+      "duration": 14,
       "chapter": "The proof",
-      "eyebrow": "VERIFIED OUTCOME",
+      "eyebrow": "EXECUTIVE SUMMARY",
       "headline": "16 fixes. Zero regressions.",
-      "sub": "Pass 2 converged cleanly: 0 extra edits, 3× faster.",
+      "sub": "Repeatable, test-verified, and ready for production teams.",
       "metrics": [
-        { "name": "OJ unit tests passing after --fix", "baseline": 338, "result": 338, "unit": "/338", "decimals": 0 },
-        { "name": "2nd-pass idempotency check (warm, 0 edits)", "baseline": 178, "result": 58, "unit": " ms", "decimals": 0 }
+        { "name": "Existing tests passing after automated fixes", "baseline": 338, "result": 338, "unit": "/338", "decimals": 0 },
+        { "name": "Repeat verification time (0 extra edits)", "baseline": 178, "result": 58, "unit": " ms", "decimals": 0 }
       ],
-      "takeaway": "Fast, repeatable, and backed by tests.",
-      "method": "Pinned: oj@937edd88, mcp@d999d198, wide-event@bc5a38fe",
-      "source": "Source: RIFFTY_LOVABLE_BENCHMARK_AND_VALUE_ASSESSMENT.md",
+      "takeaway": "Full technical audit & logs in the written report.",
+      "method": "Audited: oj, mcp & wide-event (pinned commits)",
+      "source": "Report: RIFFTY_LOVABLE_BENCHMARK_AND_VALUE_ASSESSMENT.md",
       "narration": [
-        "And the proof?",
-        "All three hundred thirty-eight tests stayed green.",
-        "And the second pass finished in fifty-eight milliseconds with zero extra edits — three times faster, and provably stable."
+        "And the result?",
+        "All three hundred thirty-eight tests stayed green, and repeat verification dropped to fifty-eight milliseconds.",
+        "Zero regressions — full technical details are in the report."
       ]
     }
   ]
