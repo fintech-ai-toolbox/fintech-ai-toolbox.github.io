@@ -23,3 +23,4 @@ All samples below are 100% locally generated (zero copyright / Content ID risk, 
 | `mature-man` | Male · Mature | `am_michael:0.55,am_onyx:0.30,am_adam:0.15` @ `1.02x` | [mature-man.wav](./voices/mature-man.wav) |
 | `young-woman` | Female · Young | `af_bella:0.55,af_sky:0.30,af_nova:0.15` @ `1.08x` | [young-woman.wav](./voices/young-woman.wav) |
 | `mature-woman` | Female · Mature | `af_sarah:0.50,af_kore:0.30,af_jessica:0.20` @ `1.01x` | [mature-woman.wav](./voices/mature-woman.wav) |
+| `pt-br-bilingual` | Male · PT-BR + `[en:...]` | `pm_alex` (`lang="pt-br"` + `en-us` IPA) @ `1.08x` | [lovable-benchmark-ptbr-narration.wav](./voices/lovable-benchmark-ptbr-narration.wav) |
