@@ -89,46 +89,53 @@ xychart-beta
 
 ## 4. Technical Details — Architects, Engineers, Security & SRE
 
-### 4.1 For Architects — Shared Compiler Stack & Boundary Guardrails
-- **Exact Stack Alignment (`oj` × `riffty 0.4.2`):**
-  - `lovablelabs/oj@937edd88`: `oxc_parser 0.158.0` + vendored `tsrs 0.5.13` (`crates/typecheck/oj_tsrs_*`).
-  - `riffty 0.4.2`: JS/TS Tier 1 (`oxc_parser + oxc_semantic`, 16 rules) + JS/TS Tier 2 (`tsrs` TS7 Rust, 5 rules), running in-process with **zero Node.js spawns**.
-- **Architecture Guardrails Tested (`oj_arch_riffty.toml`):**
-  - Configured `[architecture] forbid_cycles = true` with `OJ-ARCH-WWW-NO-PLAYGROUND` and `OJ-ARCH-PLAYGROUND-NO-BENCH`.
-  - Clean baseline (`www` + `playground`): `0` violations (`exit 0`).
-  - Injected violation (`playground/src/App.tsx:1` importing `../../bench/run.mjs`): caught **`1/1`** (`OJ-ARCH-PLAYGROUND-NO-BENCH`, `exit 1`). Reverted: `0` violations (`exit 0`).
-- **Architectural Limitations (Reported Explicitly):**
-  - **No Rust static analysis:** `1,384` `.rs` files in `oj/crates/` and all files in `wide-event` are `NOT SUPPORTED` by `riffty check`.
-  - **Golden fixture noise (`73.9%`):** `1,017 / 1,377` repo-wide OJ findings come from `crates/oj/tests/golden/*/expected/**`; exclude via `riffty.toml`.
+### 4.1 For Architects — Compiler Alignment, Boundaries & Scope
+**Takeaway:** Riffty and `lovablelabs/oj` share the exact same pure-Rust compiler stack (`oxc` + `tsrs`), enabling sub-2s, zero-Node.js boundary enforcement.
 
-### 4.2 For Software Engineers — Remediation, Idempotency & Caveats
-- **Environment:** macOS, Node.js `v22.15.0`, Python `3.14.4`, `riffty 0.4.2` (`rustc`/`cargo` not installed on host).
-- **Full-repo OJ Scan (`riffty check --format json`):**
-  - `2,234` files checked (`1,840 ms` internal, `1.86 s` wall-clock, `~0.82 ms/file`), `879 MiB` max RSS (`954 MiB` peak footprint).
-  - Diagnostics: `1,377` total (`671` ERROR, `706` WARNING; `154` Safe auto-fixable, `1,215` ManualOnly, `8` None).
-  - Profile matrix: `--profile bug-hunt` (`1,223`), `--profile bug-hunt --confidence high` (`671`), `--profile perf` (`568`), `--profile security` (`0`).
-- **Deterministic `--fix` & Idempotency (Isolated `342`-file scope: `e2e/`, `bench/`, `playground/`, `www/`, `tools/`):**
-  - **Pass 1:** `auto_healed=16`, `remaining=228`, `elapsed_ms=178` across `4` files (`e2e/hot-api.test.js`, `e2e/worker.test.js`, `e2e/unit/start-hmr-runtime.test.mjs`, `e2e/unit/start-live-reload.test.mjs`): `2` redundant `return await` removals + `14` `JSON.parse(JSON.stringify(...))` → `structuredClone(...)` rewrites.
-  - **Pass 2:** `auto_healed=0`, `remaining=228`, `elapsed_ms=58` (`3.07×` faster, strict fixpoint).
-  - **Upstream Unit Suite (`node --test e2e/unit/*.test.mjs`):** `400` tests total — **`338` pass**, `5` fail (all 5 require `cargo`, absent on host), `57` skipped both before (`12,207 ms`) and after (`11,909 ms`). All `92/92` tests in `start-hmr-runtime.test.mjs` and `start-live-reload.test.mjs` passed after `structuredClone` rewrites.
-- **False-Positive Caveat (`JSTS-TYPEOF-NULL-001`):**
-  - `5/5` findings in `crates/oj_server/src/assets/plugin-host.mjs` (`4624`, `4670`, `4678`) and `vite-extract.mjs` (`1929`, `1960`) are false positives where prior `if (!hook) continue;` or `if (plugin.hotUpdate)` already narrowed out `null`. Flow-sensitive null narrowing in Tier 1/2 eliminates 100% of these.
+| Aspect | Target / Config | Observed Behavior | Status / Action |
+|---|---|---|---|
+| **Shared Rust Stack** | `oj@937edd88` vs `riffty 0.4.2` | Both run `oxc_parser 0.158.0` + `tsrs 0.5.13` in-process (16 Tier-1 + 5 Tier-2 JS/TS rules, `0` Node.js). | `EXACT MATCH` |
+| **Module Boundaries** | `oj_arch_riffty.toml` (`www`, `playground`, `bench`) | Clean baseline: `0` violations. Injected import at `playground/src/App.tsx:1` → caught `1/1` (`exit 1`). | `VERIFIED` |
+| **Golden Fixture Noise** | `**/tests/golden/*/expected/**` | `1,017 / 1,377` findings (`73.9%`) come from minified golden fixtures. | Exclude in `riffty.toml` |
+| **Rust Source Scope** | `oj/crates/**/*.rs` (`1,384` files) | Rust `.rs` source files are skipped by `riffty check`. | `NOT SUPPORTED` |
+
+### 4.2 For Software Engineers — Scan, `--fix` Patch & Test Parity
+**Takeaway:** `16` byte-offset fixes converged in `58 ms` on Pass 2 (`0` extra edits) with `338/338` non-cargo unit tests passing.
+
+| Check / Scope | Command / Files | Measured Result | Verdict / Note |
+|---|---|---|---|
+| **Full-Repo Scan** | `riffty check --format json` (`2,234` files) | `1,840 ms` internal (`1.86 s` wall), `879 MiB` RSS (`954 MiB` peak); `1,377` findings (`671` ERR / `706` WARN). | `0.82 ms/file` |
+| **Profile Matrix** | `--profile` flags (full repo) | `bug-hunt`: `1,223` · `high`: `671` · `perf`: `568` · `security`: `0`. | Active rules only |
+| **Pass 1 (`--fix`)** | `342` files (`e2e, bench, www, tools`) | `178 ms`, `16` edits in `4` files (`2` `return await` removals + `14` `JSON.parse` → `structuredClone`). | `PASS` |
+| **Pass 2 (Idempotency)** | Same `342`-file scope | `58 ms` (**`3.07×` faster**), `auto_healed=0`, `remaining=228`. | `FIXPOINT` |
+| **Upstream Unit Suite** | `node --test e2e/unit/*.test.mjs` | `338` pass, `5` fail (require missing `cargo`), `57` skipped — identical before & after (`92/92` HMR pass). | `0 REGRESSIONS` |
+| **False Positive** | `JSTS-TYPEOF-NULL-001` (`5/5`) | `plugin-host.mjs` (`4624,4670,4678`) & `vite-extract.mjs` (`1929,1960`) after `if (!hook) continue`. | `CAVEAT` — fix narrowing |
 
 ### 4.3 For Security & Agentic Engineers — `lovablelabs/mcp@d999d198`
-- **Repository Reality Check:** Contains **`0` `.ts`/`.js` files** (hosted server lives at `mcp.lovable.dev`). Contains `.mcp.json`, `server.json` (`dev.lovable/mcp@0.1.3`), `.claude-plugin/plugin.json`, `3` commands (`commands/build.md`, `commands/db.md`, `commands/iterate.md`), `13` skills + evals, and `1` Python script (`scripts/generate-skills.py`, `0` issues in `42 ms`).
-- **Contract-Check Gap:** `riffty contract check` returned `BLOCKED` (`exit 3`, `L1-MANIFEST-EXISTS`) because it currently validates `riffty.contract.json` rather than MCP `server.json` / Markdown skill contracts.
-- **Live Drift & Security Targets at `HEAD`:**
-  - `README.md:203` still advertises `"get connection info"` even though `get_database_connection_info` (Issue `#14`) was removed from `commands/db.md`.
-  - `CLAUDE.md` and `commands/*.md` reference `7+` tools (`enable_database`, `get_database_status`, `get_workspace_knowledge`, `list_edits`, `list_projects`, `list_workspaces`, `get_me`) absent from `CONNECTORS.md`.
-  - Open OAuth & dependency issues ready for deterministic contract tests: `#7` (`localhost` vs `127.0.0.1` `redirect_uri`), `#11` (CIMD metadata support mismatch on `/oauth/authorize`), and `#9` (`@lovable.dev/mcp-js@0.26.1` pinning `@modelcontextprotocol/sdk@1.28.0` with vulnerable `@hono/node-server`).
+**Takeaway:** `lovablelabs/mcp` contains `0` JS/TS files; the highest-leverage contribution is automated docs-vs-schema and OAuth contract testing.
 
-### 4.4 For SRE & FinOps — `lovablelabs/wide-event@bc5a38fe` & CI Determinism
-- **Wide-Event Schema Synergy (`wide-event/src/format.rs`):** Emits one flat JSONL record per lifecycle (`system`, `subsystem`, `timestamp`, `duration_ns`, `trace_id`, `span_id`, flattened `fields`) plus a Prometheus pre-serialize hook.
-- **FinOps Prototype (`riffty efficiency analyze --rps 20 --pricing aws-us-east-1 --format json`):**
-  - Modeling OJ cold (`178 ms` p50, `879 MiB` RSS) vs warm (`58 ms` p50, `420 MiB` RSS): `exit 0` (`PASS`), **`p99_pct: -64.76%`**, **`memory_pct: -52.22%`**, `violations: []`.
-  - **Schema Gap Found:** `riffty efficiency analyze` expects `cpu_us_per_req` rather than `cpu_cores_avg` (computed `$0.00` CPU cost equivalence until mapped).
-- **CI Determinism Caveat:** Across 3 consecutive runs, diagnostics were 100% byte-identical, while `provenance[0].runtime_detail` appended `" · cached"` on warm Runs 2–3. CI pipelines hashing raw JSON must normalize `provenance[].runtime_detail`.
+| Area | Target / Files | Observed Finding | Status / Action |
+|---|---|---|---|
+| **Repo Composition** | `.mcp.json`, `server.json`, `commands/` | **0** JS/TS files (server hosted at `mcp.lovable.dev`); `3` commands, `13` skills/evals, `generate-skills.py` (`0` issues, `42 ms`). | `VERIFIED` |
+| **Live Doc Drift (`HEAD`)** | `README.md:203`, `CONNECTORS.md` | `README.md:203` still claims `"get connection info"`; `CLAUDE.md` & `commands/*.md` list `7+` tools absent from `CONNECTORS.md`. | `DRIFT FOUND` |
+| **OAuth & Deps Issues** | Issues `#7`, `#11`, `#9` | `#7` (`localhost` vs `127.0.0.1` redirect), `#11` (CIMD mismatch on `/oauth/authorize`), `#9` (vulnerable `@hono/node-server`). | CI contract tests |
+| **Contract Tooling Gap** | `riffty contract check` | Returned `BLOCKED` (`exit 3`, `L1-MANIFEST-EXISTS`): expects `riffty.contract.json`, not MCP manifests. | `BLOCKED` — extend CLI |
 
-### 4.5 Reproducibility & Evidence
-- **Pinned Commits:** `lovablelabs/oj@937edd88af343b2367e70a8857eb9b9391200758`, `lovablelabs/wide-event@bc5a38fec1a1c3d92626374fcb25d043988d1966`, `lovablelabs/mcp@d999d198eec64f4506edfa2f406dbe32ab9497cc`.
-- **Integrity Manifest:** All raw JSON outputs, patches, test logs, and SHA-256 checksums are archived in `riffty-assets/reports/lovable_benchmark/` (`shasum -a 256 -c SHA256SUMS.txt`).
+### 4.4 For SRE & FinOps — `wide-event@bc5a38fe` & CI Determinism
+**Takeaway:** `wide-event` JSONL maps cleanly to `riffty efficiency analyze` (`-64.76%` p99, `-52.22%` RAM), with two minor schema/CI normalizations needed.
+
+| Area | Target / Command | Observed Result | Status / Action |
+|---|---|---|---|
+| **`wide-event` Schema** | `wide-event/src/format.rs` | `JsonFormatter` emits flat JSONL (`system`, `subsystem`, `duration_ns`, OTel `trace_id`/`span_id`, `fields`) + Prometheus hook. | `COMPATIBLE` |
+| **FinOps Prototype** | `riffty efficiency analyze` (`20 RPS`) | Cold (`178 ms`, `879 MiB`) vs warm (`58 ms`, `420 MiB`) on `aws-us-east-1`: **`p99 -64.76%`**, **`RAM -52.22%`**, `violations: []`. | `PASS` |
+| **Metric Field Gap** | `cpu_cores_avg` vs `cpu_us_per_req` | Reported `$0.00` CPU cost equivalence because `efficiency analyze` expects `cpu_us_per_req`. | Add field adapter |
+| **CI Cache-Tag Caveat** | `provenance[0].runtime_detail` | Diagnostics are `0` bytes diff across 3 runs, but warm Runs 2–3 append `" · cached"` to `runtime_detail`. | Normalize in CI |
+
+### 4.5 Reproducibility & Cryptographic Evidence Manifest
+
+| Repository | Pinned Commit SHA | Archived Evidence Files (`reports/lovable_benchmark/`) |
+|---|---|---|
+| `lovablelabs/oj` | `937edd88af343b2367e70a8857eb9b9391200758` | `oj_full_check.json`, `oj_fix_pass1.json`, `oj_fix_pass2.json`, `oj_fix.patch`, `oj_all_unit_before.log`, `oj_all_unit_after.log`, `oj_arch_viol.json` |
+| `lovablelabs/mcp` | `d999d198eec64f4506edfa2f406dbe32ab9497cc` | `mcp_check.json`, `mcp_contract_check.json`, `mcp_tool_drift_audit.txt` |
+| `lovablelabs/wide-event` | `bc5a38fec1a1c3d92626374fcb25d043988d1966` | `wide_event_check.json`, `wide_event_efficiency_analyze.json` |
+| **SHA-256 Check** | `shasum -a 256 -c SHA256SUMS.txt` | Verifies integrity of all captured JSON, patch, and log artifacts. |
