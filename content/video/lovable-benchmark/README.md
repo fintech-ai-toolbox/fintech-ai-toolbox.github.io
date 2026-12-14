@@ -64,6 +64,8 @@ All numbers come from `riffty 0.4.2` benchmark runs on pinned Lovable commits (`
 ## Files
 - [lovable-benchmark-report.pdf](./lovable-benchmark-report.pdf) — **Styled 5-page PDF report** (FTB visual identity, PO/C-level pitch + charts + Architect/Engineer/Security/SRE details)
 - [REPORT.md](./REPORT.md) — **Full executive & technical report** (Markdown + Mermaid graphs)
+- [themes/README.md](./themes/README.md) — **20 Design System CSS Theme Samples** rendered via `ftb-studio`
+- [FTB_STUDIO_PRODUCTIZATION_BOARD_REPORT.md](../../../docs/FTB_STUDIO_PRODUCTIZATION_BOARD_REPORT.md) — **Riffty Executive Review Board Report** (`ftb-studio` productization & market assessment)
 - [film.json](./film.json) — storyboard source (copy, data, narration)
 - [storyboard.md](./storyboard.md) — approved beat table (narration ↔ on-screen events)
 - [timeline.json](./timeline.json) — exact section/cue timing
