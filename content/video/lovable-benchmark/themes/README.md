@@ -24,3 +24,4 @@ All 20 videos below were rendered by the single-binary Rust `ftb-studio` engine 
 | 18 | `solarized-light` | [lovable-benchmark-solarized-light-wide.mp4](./lovable-benchmark-solarized-light-wide.mp4) |
 | 19 | `steel-ocean` | [lovable-benchmark-steel-ocean-wide.mp4](./lovable-benchmark-steel-ocean-wide.mp4) |
 | 20 | `swiss-paper` | [lovable-benchmark-swiss-paper-wide.mp4](./lovable-benchmark-swiss-paper-wide.mp4) |
+| 21 | `ftb-default` (**PT-BR**) | [lovable-benchmark-ptbr-wide.mp4](./lovable-benchmark-ptbr-wide.mp4) |
