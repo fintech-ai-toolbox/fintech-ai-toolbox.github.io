@@ -29,6 +29,28 @@ All numbers come from `riffty 0.4.2` benchmark runs on pinned Lovable commits (`
 - **MCP contract audit:** live documentation-vs-schema drift detected at `HEAD` (`README.md:203` & `CONNECTORS.md` vs `commands/*.md` & `CLAUDE.md`).
 - **Wide-event synergy:** maps `wide-event` JSONL telemetry (`duration_ns`, `trace_id`, `fields`) into `riffty efficiency analyze`.
 
+## Remotion version (React design system) — for comparison
+
+[![Watch / Download lovable-benchmark-remotion.mp4](./poster-remotion.jpg)](https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/lovable-benchmark-remotion.mp4)
+
+<p align="left">
+  <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/lovable-benchmark-remotion.mp4">
+    <img src="https://img.shields.io/badge/%E2%96%B6_Download_Remotion_Version-5.3_MB-7298C9?style=for-the-badge" alt="Download Remotion version" />
+  </a>
+</p>
+
+| | HTML + Playwright (above) | Remotion + React design system |
+|---|---|---|
+| Chrome (brand, chapter rail, captions) | Re-drawn per section, joined with `xfade` | Rendered once, persistent across sections |
+| Pain visual | Trend curve | Real per-rule breakdown (266 / 62 / 17 / 7 / 5 / 3) |
+| Approach visual | Static step cards | Interactive: cursor clicks each step, terminal prints the real commands & outputs |
+| Captions | Line-level | Word-level highlight synced to narration |
+| Content gate | — | `vitest` blocks any on-screen number not found in the report |
+| Render time (46.4 s film) | ~2 min | ~33 s (parallel) |
+
+> [!NOTE]
+> The content gate caught that the HTML version's Pain trend curve used cumulative values (15, 94) that are not in the report. The Remotion version replaces it with the report's real per-rule breakdown.
+
 ## Files
 - [lovable-benchmark-report.pdf](./lovable-benchmark-report.pdf) — **Styled 5-page PDF report** (FTB visual identity, PO/C-level pitch + charts + Architect/Engineer/Security/SRE details)
 - [REPORT.md](./REPORT.md) — **Full executive & technical report** (Markdown + Mermaid graphs)

@@ -1,10 +1,25 @@
 {
   "slug": "lovable-benchmark",
   "title": "Riffty × Lovable: Safer AI Code, Proven by Tests",
-  "format": { "width": 1920, "height": 1080, "fps": 30 },
-  "voice": { "spec": "am_liam:0.50,am_puck:0.35,am_echo:0.15", "speed": 1.12 },
-  "music": { "bpm": 78, "key": "F", "seed": 19, "db": -18 },
-  "transition": { "type": "fade", "duration": 0.8 },
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "voice": {
+    "spec": "am_liam:0.50,am_puck:0.35,am_echo:0.15",
+    "speed": 1.12
+  },
+  "music": {
+    "bpm": 78,
+    "key": "F",
+    "seed": 19,
+    "db": -18
+  },
+  "transition": {
+    "type": "fade",
+    "duration": 0.8
+  },
   "captions": true,
   "lead": 0.7,
   "tail": 0.9,
@@ -18,9 +33,12 @@
       "eyebrow": "AUDIT · LOVABLE OPEN-SOURCE REPOS",
       "headline": "We tested Riffty on Lovable.",
       "sub": "Fast code is great. Verified code lets you ship with confidence.",
-      "metric": { "label": "Files audited in Lovable's codebase (1.84s)", "from": 0, "value": 2234, "decimals": 0 },
-      "series": [3, 8, 15, 32, 94, 360],
-      "seriesLabel": "360 real code issues found in source & tests",
+      "metric": {
+        "label": "Files audited in Lovable's codebase (1.84s)",
+        "from": 0,
+        "value": 2234,
+        "decimals": 0
+      },
       "points": [
         "Audited 2,234 files in under 2 seconds",
         "Also caught outdated tool docs before teams hit them"
@@ -29,7 +47,35 @@
         "AI writes code fast, but speed without discipline just creates expensive surprises.",
         "So we audited Lovable's public repositories with Riffty:",
         "over two thousand files checked in under two seconds, uncovering three hundred sixty real issues."
-      ]
+      ],
+      "breakdown": [
+        {
+          "label": "Await in loop",
+          "value": 266
+        },
+        {
+          "label": "Floating promise",
+          "value": 62
+        },
+        {
+          "label": "Heavy JSON clone",
+          "value": 17
+        },
+        {
+          "label": "Duplicate await",
+          "value": 7
+        },
+        {
+          "label": "Typeof null",
+          "value": 5
+        },
+        {
+          "label": "Mutated argument",
+          "value": 3
+        }
+      ],
+      "breakdownLabel": "360 real issues in OJ source & tests",
+      "metricFoot": "1.84 s · 0 Node.js processes"
     },
     {
       "id": "solution",
@@ -41,16 +87,61 @@
       "headline": "Fix safely. Prove it twice.",
       "sub": "Every step reduces delivery risk — zero blind edits.",
       "steps": [
-        { "title": "1. Automated code fixes", "caption": "Why: deterministic rules, not AI guesses" },
-        { "title": "2. Full test suite run", "caption": "Why: no fix ships without green tests" },
-        { "title": "3. Repeat & doc checks", "caption": "Why: prove stability & keep docs accurate" }
+        {
+          "title": "1. Automated code fixes",
+          "caption": "Why: deterministic rules, not AI guesses"
+        },
+        {
+          "title": "2. Full test suite run",
+          "caption": "Why: no fix ships without green tests"
+        },
+        {
+          "title": "3. Repeat & doc checks",
+          "caption": "Why: prove stability & keep docs accurate"
+        }
       ],
       "narration": [
         "Why this approach? Because guessing in production is expensive.",
         "First, deterministic automated fixes — no AI guesswork.",
         "Second, re-run all three hundred thirty-eight tests, because a fix without green tests is just a rumor.",
         "Third, repeat the check to prove stability and verify the docs."
-      ]
+      ],
+      "terminal": [
+        {
+          "kind": "cmd",
+          "text": "riffty check --fix",
+          "step": 1
+        },
+        {
+          "kind": "out",
+          "text": "files=342  auto_healed=16  remaining=228  elapsed_ms=178",
+          "tone": "teal",
+          "step": 1
+        },
+        {
+          "kind": "cmd",
+          "text": "node --test e2e/unit/*.test.mjs",
+          "step": 2
+        },
+        {
+          "kind": "out",
+          "text": "tests 400  pass 338  fail 5 (needs cargo)  skipped 57",
+          "tone": "teal",
+          "step": 2
+        },
+        {
+          "kind": "cmd",
+          "text": "riffty check --fix    # pass 2",
+          "step": 3
+        },
+        {
+          "kind": "out",
+          "text": "files=342  auto_healed=0  remaining=228  elapsed_ms=58",
+          "tone": "teal",
+          "step": 3
+        }
+      ],
+      "terminalTitle": "lovablelabs/oj @ 937edd88 · isolated run"
     },
     {
       "id": "result",
@@ -61,8 +152,20 @@
       "headline": "16 fixes. Zero regressions.",
       "sub": "Repeatable, test-verified, and ready for production teams.",
       "metrics": [
-        { "name": "Existing tests passing after automated fixes", "baseline": 338, "result": 338, "unit": "/338", "decimals": 0 },
-        { "name": "Repeat verification time (0 extra edits)", "baseline": 178, "result": 58, "unit": " ms", "decimals": 0 }
+        {
+          "name": "Existing tests passing after automated fixes",
+          "baseline": 338,
+          "result": 338,
+          "unit": "/338",
+          "decimals": 0
+        },
+        {
+          "name": "Repeat verification time (0 extra edits)",
+          "baseline": 178,
+          "result": 58,
+          "unit": " ms",
+          "decimals": 0
+        }
       ],
       "takeaway": "Full technical audit & logs in the written report.",
       "method": "Audited: oj, mcp & wide-event (pinned commits)",
