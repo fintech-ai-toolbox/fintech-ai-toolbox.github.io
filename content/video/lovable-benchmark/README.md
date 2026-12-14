@@ -31,11 +31,21 @@ All numbers come from `riffty 0.4.2` benchmark runs on pinned Lovable commits (`
 
 ## Remotion version (React design system) — for comparison
 
-[![Watch / Download lovable-benchmark-remotion.mp4](./poster-remotion.jpg)](https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/lovable-benchmark-remotion.mp4)
+**All format samples (wide 16:9 · vertical 9:16 · feed 4:5): [formats/](./formats/README.md)**
+
+[![Watch / Download the Remotion wide version](./poster-remotion.jpg)](https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/formats/lovable-benchmark-wide.mp4)
 
 <p align="left">
-  <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/lovable-benchmark-remotion.mp4">
-    <img src="https://img.shields.io/badge/%E2%96%B6_Download_Remotion_Version-5.3_MB-7298C9?style=for-the-badge" alt="Download Remotion version" />
+  <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/formats/lovable-benchmark-wide.mp4">
+    <img src="https://img.shields.io/badge/%E2%96%B6_Wide_16:9-5.3_MB-7298C9?style=for-the-badge" alt="Wide" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/formats/lovable-benchmark-vertical.mp4">
+    <img src="https://img.shields.io/badge/%E2%96%B6_Vertical_9:16-4.8_MB-48B9A7?style=for-the-badge" alt="Vertical" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/formats/lovable-benchmark-feed.mp4">
+    <img src="https://img.shields.io/badge/%E2%96%B6_Feed_4:5-4.4_MB-78BFCB?style=for-the-badge" alt="Feed" />
   </a>
 </p>
 
