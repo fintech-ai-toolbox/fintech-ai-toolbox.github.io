@@ -2,7 +2,7 @@
   "slug": "lovable-benchmark",
   "title": "Riffty × Lovable: Deterministic Execution & Verifiable Evidence",
   "format": { "width": 1920, "height": 1080, "fps": 30 },
-  "voice": { "spec": "am_michael:0.6,am_puck:0.4", "speed": 1.05 },
+  "voice": { "spec": "am_puck:0.55,am_liam:0.30,am_michael:0.15", "speed": 1.02 },
   "music": { "bpm": 78, "key": "F", "seed": 19, "db": -18 },
   "transition": { "type": "fade", "duration": 0.8 },
   "lead": 0.7,
@@ -25,9 +25,9 @@
         "Live doc-vs-schema drift in lovablelabs/mcp"
       ],
       "narration": [
-        "AI code moves fast.",
-        "On Lovable's OJ, Riffty found three sixty bugs.",
-        "And live drift in MCP."
+        "AI code moves fast—",
+        "on Lovable's OJ, Riffty found three hundred sixty source bugs,",
+        "plus live drift in MCP."
       ]
     },
     {
@@ -45,10 +45,10 @@
         { "title": "Wide-event: Proof", "caption": "Structured OTel & FinOps telemetry" }
       ],
       "narration": [
-        "The fix?",
-        "OJ shares Riffty's engine.",
-        "MCP checks contracts.",
-        "Wide-event logs proof."
+        "So here's the fix:",
+        "OJ shares Riffty's Rust engine,",
+        "MCP checks contracts,",
+        "and Wide-event logs the proof."
       ]
     },
     {
@@ -67,10 +67,10 @@
       "method": "Pinned: oj@937edd88, wide-event@bc5a38fe, mcp@d999d198",
       "source": "Source: RIFFTY_LOVABLE_BENCHMARK_AND_VALUE_ASSESSMENT.md",
       "narration": [
-        "The result?",
-        "Fifty-eight milliseconds warm.",
-        "Three thirty-eight tests passed.",
-        "Zero regressions."
+        "And the result?",
+        "Fifty-eight milliseconds warm,",
+        "three hundred thirty-eight tests passed,",
+        "with zero regressions."
       ]
     }
   ]
