@@ -23,19 +23,19 @@
       "transition_duration": 0.8,
       "cues": [
         {
-          "text": "AI code moves fast\u2014",
+          "text": "AI code ships super fast,",
           "start": 0.0,
-          "end": 1.354
+          "end": 1.637
         },
         {
-          "text": "on Lovable's OJ, Riffty found three hundred sixty source bugs,",
-          "start": 1.354,
-          "end": 5.773
+          "text": "but we scanned Lovable's OJ repo and hit three hundred sixty bugs,",
+          "start": 1.637,
+          "end": 5.96
         },
         {
-          "text": "plus live drift in MCP.",
-          "start": 5.773,
-          "end": 7.412
+          "text": "plus doc drift in MCP.",
+          "start": 5.96,
+          "end": 7.401
         }
       ],
       "voice_at": 0.7
@@ -50,24 +50,24 @@
       "transition_duration": 0.8,
       "cues": [
         {
-          "text": "So here's the fix:",
+          "text": "So here's the play:",
           "start": 0.0,
-          "end": 1.221
+          "end": 1.146
         },
         {
           "text": "OJ shares Riffty's Rust engine,",
-          "start": 1.221,
-          "end": 3.324
+          "start": 1.146,
+          "end": 3.016
         },
         {
           "text": "MCP checks contracts,",
-          "start": 3.324,
-          "end": 4.748
+          "start": 3.016,
+          "end": 4.282
         },
         {
           "text": "and Wide-event logs the proof.",
-          "start": 4.748,
-          "end": 6.783
+          "start": 4.282,
+          "end": 6.092
         }
       ],
       "voice_at": 9.9
@@ -82,24 +82,24 @@
       "transition_duration": 0.0,
       "cues": [
         {
-          "text": "And the result?",
+          "text": "Check these numbers:",
           "start": 0.0,
-          "end": 0.826
+          "end": 1.013
         },
         {
-          "text": "Fifty-eight milliseconds warm,",
-          "start": 0.826,
-          "end": 2.477
+          "text": "fifty-eight milliseconds warm,",
+          "start": 1.013,
+          "end": 2.532
         },
         {
           "text": "three hundred thirty-eight tests passed,",
-          "start": 2.477,
-          "end": 4.678
+          "start": 2.532,
+          "end": 4.557
         },
         {
-          "text": "with zero regressions.",
-          "start": 4.678,
-          "end": 5.889
+          "text": "and zero regressions.",
+          "start": 4.557,
+          "end": 5.62
         }
       ],
       "voice_at": 19.1

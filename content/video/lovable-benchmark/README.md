@@ -12,9 +12,9 @@
 |---|---|
 | File | [lovable-benchmark.mp4](./lovable-benchmark.mp4) · 28.4 s · 1920×1080 · 30 fps · H.264 + AAC |
 | Structure | Pain (10 s) → Solution (10 s) → Result (10 s), 0.8 s cross-fades |
-| Narration | EN-US, Kokoro-82M local TTS (`am_puck:0.55,am_liam:0.30,am_michael:0.15`, ×1.02, continuous section prosody + studio-mic EQ) |
+| Narration | EN-US, Kokoro-82M local TTS (`am_liam:0.50,am_puck:0.35,am_echo:0.15`, ×1.12, continuous section prosody + YouTube Shorts mic EQ) |
 | Music | Original procedural lo-fi focus bed, 78 BPM, F major (no samples, no attribution required) |
-| Loudness | −14.5 LUFS integrated, −0.9 dBTP |
+| Loudness | −14.9 LUFS integrated, −1.0 dBTP |
 | Generated | 2026-12-13 |
 
 ## Empirical data on screen (all real, no synthetic curves)
