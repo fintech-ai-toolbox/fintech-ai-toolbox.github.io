@@ -8,7 +8,7 @@
   </a>
   &nbsp;
   <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/lovable-benchmark/lovable-benchmark-report.pdf">
-    <img src="https://img.shields.io/badge/%F0%9F%93%84_Download_PDF_Report-4_Pages-78BFCB?style=for-the-badge" alt="Download PDF Report" />
+    <img src="https://img.shields.io/badge/%F0%9F%93%84_Download_PDF_Report-5_Pages-78BFCB?style=for-the-badge" alt="Download PDF Report" />
   </a>
 </p>
 
@@ -30,7 +30,7 @@ All numbers come from `riffty 0.4.2` benchmark runs on pinned Lovable commits (`
 - **Wide-event synergy:** maps `wide-event` JSONL telemetry (`duration_ns`, `trace_id`, `fields`) into `riffty efficiency analyze`.
 
 ## Files
-- [lovable-benchmark-report.pdf](./lovable-benchmark-report.pdf) — **Styled 4-page PDF report** (FTB visual identity, PO/C-level pitch + charts + Architect/Engineer/Security/SRE details)
+- [lovable-benchmark-report.pdf](./lovable-benchmark-report.pdf) — **Styled 5-page PDF report** (FTB visual identity, PO/C-level pitch + charts + Architect/Engineer/Security/SRE details)
 - [REPORT.md](./REPORT.md) — **Full executive & technical report** (Markdown + Mermaid graphs)
 - [film.json](./film.json) — storyboard source (copy, data, narration)
 - [storyboard.md](./storyboard.md) — approved beat table (narration ↔ on-screen events)
