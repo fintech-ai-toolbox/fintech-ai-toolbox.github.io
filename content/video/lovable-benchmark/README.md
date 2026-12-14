@@ -26,6 +26,7 @@ All numbers come from `riffty 0.4.2` benchmark runs on pinned Lovable commits (`
 - **Wide-event synergy:** maps `wide-event` JSONL telemetry (`duration_ns`, `trace_id`, `fields`) into `riffty efficiency analyze`.
 
 ## Files
+- [REPORT.md](./REPORT.md) — **Full executive & technical report** (Riffty pitch, PO/C-level graphs & conclusion, plus Architect/Engineer/Security/SRE details)
 - [film.json](./film.json) — storyboard source (copy, data, narration)
 - [storyboard.md](./storyboard.md) — approved beat table (narration ↔ on-screen events)
 - [timeline.json](./timeline.json) — exact section/cue timing
