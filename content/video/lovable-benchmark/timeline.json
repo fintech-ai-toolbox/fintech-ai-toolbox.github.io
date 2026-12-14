@@ -1,6 +1,6 @@
 {
   "slug": "lovable-benchmark",
-  "total": 38.4,
+  "total": 44.4,
   "format": {
     "width": 1920,
     "height": 1080,
@@ -18,24 +18,24 @@
       "role": "pain",
       "index": 0,
       "start": 0.0,
-      "length": 14.0,
+      "length": 16.0,
       "transition_out": "fade",
       "transition_duration": 0.8,
       "cues": [
         {
-          "text": "We ran Riffty's Rust analyzer on Lovable's public repos.",
+          "text": "AI writes code fast, but speed without discipline is just faster technical debt.",
           "start": 0.0,
-          "end": 3.383
+          "end": 4.59
         },
         {
-          "text": "In under two seconds, it scanned over two thousand files in OJ,",
-          "start": 3.383,
-          "end": 7.189
+          "text": "So we ran Riffty on Lovable's public repos:",
+          "start": 4.59,
+          "end": 7.057
         },
         {
-          "text": "found three hundred sixty real bugs, and caught doc drift in MCP.",
-          "start": 7.189,
-          "end": 11.116
+          "text": "over two thousand files scanned in under two seconds, three hundred sixty real bugs, and doc drift in MCP.",
+          "start": 7.057,
+          "end": 13.138
         }
       ],
       "voice_at": 0.7
@@ -44,65 +44,60 @@
       "id": "solution",
       "role": "solution",
       "index": 1,
-      "start": 13.2,
-      "length": 13.0,
+      "start": 15.2,
+      "length": 18.0,
       "transition_out": "smoothleft",
       "transition_duration": 0.8,
       "cues": [
         {
-          "text": "Here's what we actually did:",
+          "text": "Why this approach? Because guessing is expensive.",
           "start": 0.0,
-          "end": 1.667
+          "end": 2.672
         },
         {
-          "text": "we applied sixteen safe auto-fixes to Lovable's OJ code,",
-          "start": 1.667,
-          "end": 5.0
+          "text": "First, sixteen byte-exact Rust fixes \u2014 no LLM guesswork.",
+          "start": 2.672,
+          "end": 5.726
         },
         {
-          "text": "re-ran their unit test suite to check for regressions,",
-          "start": 5.0,
-          "end": 8.214
+          "text": "Second, re-run all three hundred thirty-eight tests, because a fix without green tests is just a rumor.",
+          "start": 5.726,
+          "end": 11.343
         },
         {
-          "text": "and audited MCP and wide-event.",
-          "start": 8.214,
-          "end": 10.06
+          "text": "Third, a second pass to prove convergence, plus MCP contract checks.",
+          "start": 11.343,
+          "end": 15.051
         }
       ],
-      "voice_at": 13.9
+      "voice_at": 15.9
     },
     {
       "id": "result",
       "role": "result",
       "index": 2,
-      "start": 25.4,
-      "length": 13.0,
+      "start": 32.4,
+      "length": 12.0,
       "transition_out": null,
       "transition_duration": 0.0,
       "cues": [
         {
-          "text": "The result?",
+          "text": "And the proof?",
           "start": 0.0,
-          "end": 0.595
+          "end": 0.724
         },
         {
-          "text": "All three hundred thirty-eight unit tests passed with zero regressions,",
-          "start": 0.595,
-          "end": 4.437
+          "text": "All three hundred thirty-eight tests stayed green.",
+          "start": 0.724,
+          "end": 3.309
         },
         {
-          "text": "and the warm re-check dropped to fifty-eight milliseconds.",
-          "start": 4.437,
-          "end": 7.575
-        },
-        {
-          "text": "Automated fixes, verified by tests.",
-          "start": 7.575,
-          "end": 9.469
+          "text": "And the second pass finished in fifty-eight milliseconds with zero extra edits \u2014 three times faster, and provably stable.",
+          "start": 3.309,
+          "end": 9.566
         }
       ],
-      "voice_at": 26.1
+      "voice_at": 33.1
     }
   ]
 }

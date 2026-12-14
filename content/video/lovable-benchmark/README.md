@@ -10,11 +10,11 @@
 
 | Field | Value |
 |---|---|
-| File | [lovable-benchmark.mp4](./lovable-benchmark.mp4) · 38.4 s · 1920×1080 · 30 fps · H.264 + AAC |
-| Structure | What we tested (14 s) → What we did (13 s) → The result (13 s), 0.8 s cross-fades + synced captions |
+| File | [lovable-benchmark.mp4](./lovable-benchmark.mp4) · 44.4 s · 1920×1080 · 30 fps · H.264 + AAC |
+| Structure | What we tested (16 s) → Why this approach (18 s) → The proof (12 s), 0.8 s cross-fades + synced captions |
 | Narration | EN-US, Kokoro-82M local TTS (`am_liam:0.50,am_puck:0.35,am_echo:0.15`, ×1.12, continuous section prosody + YouTube Shorts mic EQ) |
 | Music | Original procedural lo-fi focus bed, 78 BPM, F major (no samples, no attribution required) |
-| Loudness | −14.4 LUFS integrated, −0.9 dBTP |
+| Loudness | −14.6 LUFS integrated, −1.0 dBTP |
 | Generated | 2026-12-13 |
 
 ## Empirical data on screen (all real, no synthetic curves)
