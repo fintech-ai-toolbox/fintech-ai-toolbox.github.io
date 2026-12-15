@@ -6,6 +6,10 @@
   <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/precision-drift/precision-drift.mp4">
     <img src="https://img.shields.io/badge/%E2%96%B6_Download_Video_(MP4)-2.1_MB-48B9A7?style=for-the-badge" alt="Download Video (MP4)" />
   </a>
+  &nbsp;
+  <a href="https://github.com/fintech-ai-toolbox/fintech-ai-toolbox.github.io/raw/main/content/video/precision-drift/precision-drift-report.pdf">
+    <img src="https://img.shields.io/badge/%F0%9F%93%84_Download_PDF_Report-3_Pages-78BFCB?style=for-the-badge" alt="Download PDF Report" />
+  </a>
 </p>
 
 | Field | Value |
@@ -24,6 +28,8 @@
 - The drift curve in the Pain section is **illustrative** and labelled as such on screen.
 
 ## Files
+- [precision-drift-report.pdf](./precision-drift-report.pdf) — **Styled 3-page PDF report** (FTB visual identity, 1M-op OpenJDK 25 benchmark + bytecode proof)
+- [REPORT.md](./REPORT.md) — **Full executive & technical benchmark report** (Markdown)
 - [film.json](./film.json) — storyboard source (copy, data, narration)
 - [storyboard.md](./storyboard.md) — approved beat table (narration ↔ on-screen events)
 - [timeline.json](./timeline.json) — exact section/cue timing
